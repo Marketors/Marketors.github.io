@@ -377,7 +377,9 @@
     const displayName = latestWithImg.name;
     const latest = items[items.length - 1];
     const chain = buildChain(items);
-    const linkedinUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(displayName)}`;
+    const directLinkedin = items.find((x) => x.linkedin)?.linkedin;
+    const linkedinUrl = directLinkedin || `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(displayName)}`;
+    const linkedinLabel = directLinkedin ? 'پروفایل لینکدین' : 'جستجو در لینکدین';
 
     const chainHtml = chain.map((co, idx) =>
       `${idx > 0 ? '<span class="tl-chain-arrow">←</span>' : ''}<span class="card-co-pill clickable" data-go-company="${escapeHtml(co)}">${renderCompanyLogo(co, 'sm')}<span>${escapeHtml(co)}</span></span>`
@@ -400,7 +402,7 @@
       <div class="profile-nav">
         <button type="button" class="back-btn" id="pBackBtn">← بازگشت به همه جابه‌جایی‌ها</button>
         <div class="profile-actions">
-          <a class="ghost-btn" href="${escapeHtml(linkedinUrl)}" target="_blank" rel="noopener noreferrer">جستجو در لینکدین</a>
+          <a class="ghost-btn" href="${escapeHtml(linkedinUrl)}" target="_blank" rel="noopener noreferrer">${linkedinLabel}</a>
           <button type="button" class="ghost-btn" id="pCopyBtn">کپی لینک صفحه</button>
         </div>
       </div>

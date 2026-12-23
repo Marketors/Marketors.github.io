@@ -546,7 +546,7 @@
   {
     "id": 121,
     "name": "عارف شعبانی",
-    "summary": "عارف شعبانی فعالیت خود را در جایگاه Managing Director متریکس آغاز کرد.",
+    "summary": "عارف شعبانی، هم‌بنیان‌گذار (Co-Founder) سابق دژینو (Dezhino)، فعالیت خود را در جایگاه Managing Director متریکس آغاز کرد.",
     "period": "مهر ۱۴۰۵",
     "date_jalali": "۱۳ آبان ۱۴۰۵",
     "date_gregorian": "2026-11-03",
@@ -554,11 +554,12 @@
     "source_url": "https://dmboard.media/marcom/marketing-job-mehr-1405/",
     "source_title": "جابه‌جایی‌های کامیونیتی مارکتینگ ایران در مهرماه ۱۴۰۵",
     "source_slug": "marketing-job-mehr-1405",
-    "from_company": "",
-    "from_role": "",
+    "from_company": "دژینو (Dezhino)",
+    "from_role": "Co-Founder",
     "to_company": "متریکس",
     "to_role": "Managing Director",
-    "move_type": "new"
+    "move_type": "move",
+    "linkedin": "https://www.linkedin.com/in/aref-shabani/"
   },
   {
     "id": 122,
