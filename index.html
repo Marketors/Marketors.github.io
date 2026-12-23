@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>آرشیو جابه‌جایی‌های کامیونیتی مارکتینگ ایران</title>
+  <meta name="description" content="آرشیو اسامی، تاریخ و تصاویر جابه‌جایی‌های کامیونیتی مارکتینگ ایران، گردآوری‌شده از گزارش‌های دی‌ام برد." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-top">
+        <div class="brand-badge">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Marketors Archive</span>
+        </div>
+        <div class="hero-actions">
+          <button id="themeToggle" class="icon-btn" type="button" title="تغییر پوسته" aria-label="تغییر پوسته روشن/تاریک">
+            <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">آرشیو جابه‌جایی‌های کامیونیتی مارکتینگ ایران</h1>
+      <p class="hero-subtitle">
+        مجموعه‌ای منظم از اسامی، تاریخ‌ها و تصاویر مدیران و متخصصان بازاریابی و ارتباطات، گردآوری‌شده از گزارش‌های ماهانه رسانه
+        <a href="https://dmboard.media/" target="_blank" rel="noopener noreferrer">دی‌ام برد (DMBoard)</a>.
+      </p>
+
+      <div class="stats-row" aria-label="آمار آرشیو">
+        <div class="stat-card">
+          <div class="stat-value" id="statMoves">—</div>
+          <div class="stat-label">تعداد جابه‌جایی‌ها</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPeople">—</div>
+          <div class="stat-label">افراد یکتا</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statReports">—</div>
+          <div class="stat-label">گزارش منبع</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statRange">۱۴۰۲–۱۴۰۵</div>
+          <div class="stat-label">بازه زمانی</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="toolbar" aria-label="جستجو و فیلتر">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="جستجو بر اساس نام، شرکت یا سمت (مثلاً: دیجی‌کالا، CMO، امین سمیعی)…" autocomplete="off" />
+        <button id="clearSearch" class="clear-btn" type="button" hidden aria-label="پاک کردن جستجو">×</button>
+      </div>
+
+      <div class="toolbar-controls">
+        <select id="sortSelect" class="select-input" aria-label="مرتب‌سازی">
+          <option value="newest">جدیدترین گزارش</option>
+          <option value="oldest">قدیمی‌ترین گزارش</option>
+          <option value="name">بر اساس نام (الف تا ی)</option>
+        </select>
+
+        <div class="view-toggle" role="group" aria-label="نحوه نمایش">
+          <button id="viewGridBtn" class="toggle-btn active" type="button" title="نمایش کارتی">کارت</button>
+          <button id="viewTableBtn" class="toggle-btn" type="button" title="نمایش جدولی">جدول</button>
+        </div>
+
+        <button id="exportCsvBtn" class="ghost-btn" type="button" title="دانلود خروجی CSV">CSV</button>
+        <a href="data/people.json" download="people.json" class="ghost-btn" title="دانلود فایل JSON">JSON</a>
+      </div>
+    </section>
+
+    <section class="chips-section" aria-label="فیلتر بر اساس دوره">
+      <div id="periodChips" class="chips-row"></div>
+    </section>
+
+    <div class="results-meta">
+      <span id="resultsCount">در حال بارگذاری اطلاعات…</span>
+      <label class="checkbox-label">
+        <input type="checkbox" id="withPhotoOnly" />
+        <span>فقط دارای تصویر</span>
+      </label>
+    </div>
+
+    <section id="cardsGrid" class="cards-grid" aria-live="polite"></section>
+
+    <section id="tableWrap" class="table-wrap" hidden aria-live="polite">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>تصویر</th>
+            <th>نام</th>
+            <th>دوره / تاریخ</th>
+            <th>شرح جابه‌جایی</th>
+            <th>منبع</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-title">موردی پیدا نشد</div>
+      <p>عبارت جستجو را تغییر دهید یا فیلترها را پاک کنید.</p>
+      <button id="resetFiltersBtn" class="primary-btn" type="button">نمایش همه موارد</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        منبع داده‌ها و تصاویر: گزارش‌های منتشرشده در
+        <a href="https://dmboard.media/" target="_blank" rel="noopener noreferrer">دی‌ام برد (DMBoard)</a>.
+        این صفحه صرفاً جهت آرشیو و دسترسی ساده‌تر جامعه مارکتینگ تهیه شده است.
+      </p>
+      <p class="footer-links">
+        <a href="data/people.json" target="_blank" rel="noopener noreferrer">داده خام JSON</a>
+        <span>•</span>
+        <a href="https://github.com/Marketors/Marketors.github.io" target="_blank" rel="noopener noreferrer">مخزن GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="detailModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-panel">
+      <button id="modalClose" class="modal-close" type="button" aria-label="بستن">×</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
