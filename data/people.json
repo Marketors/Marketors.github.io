@@ -666,7 +666,7 @@
   {
     "id": 128,
     "name": "پدرام افضلی",
-    "summary": "پدرام افضلی به‌عنوان Head of Digital Marketing به داریا پیوست.",
+    "summary": "پدرام افضلی، Head of Trade Marketing سابق خیریه محک (و پیش‌تر در آساگروپ، گروه مینو، Zoomino Studio و کوروش مال)، به‌عنوان Head of Digital Marketing به داریا پیوست.",
     "period": "مهر ۱۴۰۵",
     "date_jalali": "۱۳ آبان ۱۴۰۵",
     "date_gregorian": "2026-11-03",
@@ -674,11 +674,12 @@
     "source_url": "https://dmboard.media/marcom/marketing-job-mehr-1405/",
     "source_title": "جابه‌جایی‌های کامیونیتی مارکتینگ ایران در مهرماه ۱۴۰۵",
     "source_slug": "marketing-job-mehr-1405",
-    "from_company": "",
-    "from_role": "",
+    "from_company": "خیریه محک",
+    "from_role": "Head of Trade Marketing",
     "to_company": "داریا",
     "to_role": "Head of Digital Marketing",
-    "move_type": "new"
+    "move_type": "move",
+    "linkedin": "https://www.linkedin.com/in/pedram-afzali/"
   },
   {
     "id": 129,
