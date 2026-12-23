@@ -1108,7 +1108,7 @@
   {
     "id": 154,
     "name": "امیر نوریان",
-    "summary": "امیر نوریان CMO بلو پی شد.",
+    "summary": "امیر نوریان، CEO & Shareholder سابق HudHudTrip (و پیش‌تر Business Line Owner در علی‌بابا)، به‌عنوان CMO به بلو پی پیوست.",
     "period": "شهریور ۱۴۰۵",
     "date_jalali": "۲۳ شهریور ۱۴۰۵",
     "date_gregorian": "2026-09-14",
@@ -1116,11 +1116,12 @@
     "source_url": "https://dmboard.media/news/marketing-job-changes-1405/",
     "source_title": "جابه‌جایی‌هایی کامیونیتی مارکتینگ ایران در ماه‌های اخیر",
     "source_slug": "marketing-job-changes-1405",
-    "from_company": "",
-    "from_role": "",
+    "from_company": "HudHudTrip",
+    "from_role": "CEO & Shareholder",
     "to_company": "بلو پی",
     "to_role": "CMO",
-    "move_type": "new"
+    "move_type": "move",
+    "linkedin": "https://www.linkedin.com/in/nourianamir/"
   },
   {
     "id": 155,
