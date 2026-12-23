@@ -95,6 +95,7 @@
 
         <div class="view-toggle" role="group" aria-label="نحوه نمایش">
           <button id="viewFlowBtn" class="toggle-btn active" type="button" title="نمای سریع مبدأ به مقصد">یک نگاه</button>
+          <button id="viewTimelineBtn" class="toggle-btn" type="button" title="مسیر شغلی افراد دارای چند گزارش">مسیر شغلی</button>
           <button id="viewGridBtn" class="toggle-btn" type="button" title="نمایش کارتی">کارت</button>
           <button id="viewTableBtn" class="toggle-btn" type="button" title="نمایش جدولی">جدول</button>
         </div>
@@ -131,6 +132,8 @@
     </div>
 
     <section id="flowList" class="flow-list" aria-live="polite"></section>
+
+    <section id="timelineList" class="timeline-list" hidden aria-live="polite"></section>
 
     <section id="cardsGrid" class="cards-grid" hidden aria-live="polite"></section>
 

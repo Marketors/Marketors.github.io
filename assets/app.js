@@ -23,6 +23,7 @@
     companySelect: document.getElementById('companySelect'),
     sortSelect: document.getElementById('sortSelect'),
     viewFlowBtn: document.getElementById('viewFlowBtn'),
+    viewTimelineBtn: document.getElementById('viewTimelineBtn'),
     viewGridBtn: document.getElementById('viewGridBtn'),
     viewTableBtn: document.getElementById('viewTableBtn'),
     exportCsvBtn: document.getElementById('exportCsvBtn'),
@@ -33,6 +34,7 @@
     activeCompanyLabel: document.getElementById('activeCompanyLabel'),
     clearCompanyBtn: document.getElementById('clearCompanyBtn'),
     flowList: document.getElementById('flowList'),
+    timelineList: document.getElementById('timelineList'),
     cardsGrid: document.getElementById('cardsGrid'),
     tableWrap: document.getElementById('tableWrap'),
     tableBody: document.getElementById('tableBody'),
@@ -328,14 +330,97 @@
   function setView(view) {
     state.view = view;
     els.viewFlowBtn.classList.toggle('active', view === 'flow');
+    els.viewTimelineBtn.classList.toggle('active', view === 'timeline');
     els.viewGridBtn.classList.toggle('active', view === 'grid');
     els.viewTableBtn.classList.toggle('active', view === 'table');
     render();
   }
 
+  function buildChain(steps) {
+    const chain = [];
+    for (const s of steps) {
+      if (s.from_company && chain[chain.length - 1] !== s.from_company) chain.push(s.from_company);
+      if (s.to_company && chain[chain.length - 1] !== s.to_company) chain.push(s.to_company);
+    }
+    return chain;
+  }
+
+  function renderTimeline() {
+    const q = normalizeText(state.search);
+    const groups = [];
+    for (const [, items] of state.byName.entries()) {
+      if (items.length < 2) continue;
+      const steps = items.slice().sort((a, b) => a.date_gregorian.localeCompare(b.date_gregorian));
+      if (state.withPhotoOnly && !steps.some((s) => s.image)) continue;
+      if (state.company !== 'all' && !steps.some((s) => s.from_company === state.company || s.to_company === state.company)) continue;
+      if (state.period !== 'all' && !steps.some((s) => s.period === state.period)) continue;
+      if (state.moveType !== 'all' && !steps.some((s) => s.move_type === state.moveType)) continue;
+      if (q) {
+        const hay = normalizeText(steps.map((s) => `${s.name} ${s.from_company} ${s.from_role} ${s.to_company} ${s.to_role} ${s.summary} ${s.period}`).join(' '));
+        if (!hay.includes(q)) continue;
+      }
+      groups.push({ name: steps[steps.length - 1].name, steps });
+    }
+
+    if (state.sort === 'name') {
+      groups.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+    } else if (state.sort === 'oldest') {
+      groups.sort((a, b) => a.steps[0].date_gregorian.localeCompare(b.steps[0].date_gregorian));
+    } else {
+      groups.sort((a, b) => b.steps[b.steps.length - 1].date_gregorian.localeCompare(a.steps[a.steps.length - 1].date_gregorian));
+    }
+
+    els.resultsCount.textContent = `نمایش ${toFaDigits(groups.length)} فرد دارای چند جابه‌جایی ثبت‌شده`;
+    if (groups.length === 0) {
+      els.emptyState.hidden = false;
+      return;
+    }
+    els.emptyState.hidden = true;
+    els.timelineList.hidden = false;
+
+    els.timelineList.innerHTML = groups.map(({ name, steps }) => {
+      const latestWithImg = [...steps].reverse().find((s) => s.image) || steps[steps.length - 1];
+      const chain = buildChain(steps);
+      const chainHtml = chain.map((co, idx) =>
+        `${idx > 0 ? '<span class="tl-chain-arrow">←</span>' : ''}<span class="card-co-pill clickable" data-filter-co="${escapeHtml(co)}">${renderCompanyLogo(co, 'sm')}<span>${escapeHtml(co)}</span></span>`
+      ).join('');
+
+      const stepsHtml = steps.map((s) => `
+        <div class="tl-step">
+          <div class="tl-step-head">
+            <span class="tl-step-date">${escapeHtml(s.period)} (${escapeHtml(s.date_jalali)})</span>
+            <span class="tl-step-actions">
+              <span class="move-type-badge ${s.move_type}">${TYPE_LABELS[s.move_type] || ''}</span>
+              <a class="tl-step-link" href="${escapeHtml(s.source_url)}" target="_blank" rel="noopener noreferrer">منبع</a>
+            </span>
+          </div>
+          ${renderRouteBar(s)}
+        </div>`).join('');
+
+      return `
+        <article class="timeline-card">
+          <div class="tl-header">
+            <div class="tl-avatar">${renderAvatarHtml(latestWithImg)}</div>
+            <div class="tl-head-info">
+              <div class="tl-name-row">
+                <h2 class="tl-name">${escapeHtml(name)}</h2>
+                <span class="tl-count">${toFaDigits(steps.length)} گزارش</span>
+              </div>
+              <div class="tl-chain">${chainHtml}</div>
+            </div>
+          </div>
+          <div class="tl-steps">${stepsHtml}</div>
+        </article>`;
+    }).join('');
+
+    wireCompanyBoxClicks(els.timelineList);
+  }
+
   function render() {
-    const list = getFiltered();
-    els.resultsCount.textContent = `نمایش ${toFaDigits(list.length)} مورد از ${toFaDigits(state.all.length)} جابه‌جایی`;
+    els.flowList.hidden = true;
+    els.timelineList.hidden = true;
+    els.cardsGrid.hidden = true;
+    els.tableWrap.hidden = true;
 
     if (state.company !== 'all') {
       els.activeCompanyPill.hidden = false;
@@ -344,9 +429,13 @@
       els.activeCompanyPill.hidden = true;
     }
 
-    els.flowList.hidden = true;
-    els.cardsGrid.hidden = true;
-    els.tableWrap.hidden = true;
+    if (state.view === 'timeline') {
+      renderTimeline();
+      return;
+    }
+
+    const list = getFiltered();
+    els.resultsCount.textContent = `نمایش ${toFaDigits(list.length)} مورد از ${toFaDigits(state.all.length)} جابه‌جایی`;
 
     if (list.length === 0) {
       els.emptyState.hidden = false;
@@ -483,6 +572,7 @@
     els.sortSelect.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
     els.withPhotoOnly.addEventListener('change', (e) => { state.withPhotoOnly = e.target.checked; render(); });
     els.viewFlowBtn.addEventListener('click', () => setView('flow'));
+    els.viewTimelineBtn.addEventListener('click', () => setView('timeline'));
     els.viewGridBtn.addEventListener('click', () => setView('grid'));
     els.viewTableBtn.addEventListener('click', () => setView('table'));
     document.querySelectorAll('.type-pill').forEach((btn) => {
@@ -534,6 +624,8 @@
       }
       renderStats();
       renderInsights();
+      const multiCount = [...state.byName.values()].filter((arr) => arr.length >= 2).length;
+      els.viewTimelineBtn.textContent = `مسیر شغلی (${toFaDigits(multiCount)})`;
       buildPeriodChips();
       render();
     } catch (err) {

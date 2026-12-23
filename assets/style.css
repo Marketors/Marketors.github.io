@@ -939,9 +939,161 @@ a:hover { text-decoration: underline; }
 .footer-inner p { margin: 0; }
 .footer-links { display: inline-flex; align-items: center; gap: 0.5rem; }
 
+/* ==================== CAREER TIMELINE VIEW ==================== */
+.timeline-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.timeline-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+.timeline-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.tl-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.tl-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.tl-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.tl-avatar .avatar-fallback { font-size: 1.2rem; }
+
+.tl-head-info { min-width: 0; flex: 1; }
+.tl-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.tl-name {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.tl-count {
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tl-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+}
+.tl-chain-arrow {
+  color: var(--text-subtle);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.tl-steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-inline-start: 1.3rem;
+  border-inline-start: 2px solid var(--border-strong);
+  margin-inline-start: 0.45rem;
+}
+
+.tl-step {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+}
+.tl-step::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: calc(-1.3rem - 7px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.tl-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.tl-step-date {
+  font-weight: 600;
+  color: var(--text);
+}
+.tl-step-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tl-step-link {
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.tl-step .route-bar {
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  gap: 0.4rem;
+}
+.tl-step .co-box {
+  padding: 0.38rem 0.55rem;
+  background: var(--surface);
+}
+.tl-step .co-box.to {
+  background: var(--surface-alt);
+}
+.tl-step .route-arrow {
+  width: 24px;
+  height: 24px;
+  font-size: 0.82rem;
+}
+
 /* Responsive */
 @media (max-width: 1080px) {
   .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .timeline-list { grid-template-columns: 1fr; }
   .flow-row { grid-template-columns: 200px minmax(0, 1fr); }
   .flow-date { grid-column: 1 / -1; text-align: right; display: flex; gap: 0.5rem; align-items: center; padding-top: 0.35rem; border-top: 1px dashed var(--border); }
 }
