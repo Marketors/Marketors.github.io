@@ -13,6 +13,9 @@
   };
 
   const els = {
+    listShell: document.getElementById('listShell'),
+    companyProfile: document.getElementById('companyProfile'),
+    personProfile: document.getElementById('personProfile'),
     statMoves: document.getElementById('statMoves'),
     statCompanies: document.getElementById('statCompanies'),
     statReports: document.getElementById('statReports'),
@@ -23,6 +26,7 @@
     companySelect: document.getElementById('companySelect'),
     sortSelect: document.getElementById('sortSelect'),
     viewFlowBtn: document.getElementById('viewFlowBtn'),
+    viewCompaniesBtn: document.getElementById('viewCompaniesBtn'),
     viewTimelineBtn: document.getElementById('viewTimelineBtn'),
     viewGridBtn: document.getElementById('viewGridBtn'),
     viewTableBtn: document.getElementById('viewTableBtn'),
@@ -34,6 +38,7 @@
     activeCompanyLabel: document.getElementById('activeCompanyLabel'),
     clearCompanyBtn: document.getElementById('clearCompanyBtn'),
     flowList: document.getElementById('flowList'),
+    companyDirectory: document.getElementById('companyDirectory'),
     timelineList: document.getElementById('timelineList'),
     cardsGrid: document.getElementById('cardsGrid'),
     tableWrap: document.getElementById('tableWrap'),
@@ -99,7 +104,9 @@
   function getCompanyShort(name) {
     const meta = state.companies[name];
     if (meta && meta.short) return meta.short;
-    const clean = String(name ?? '').replace(/^(گروه صنعتی|گروه مالی|گروه تجاری|گروه|هلدینگ|شرکت|آژانس تبلیغاتی|آژانس|کانون تبلیغاتی|کانون|صنایع غذایی|خیریه)\s+/g, '').trim();
+    const clean = String(name ?? '')
+      .replace(/^(گروه صنعتی|گروه مالی|گروه تجاری|گروه|هلدینگ|شرکت|آژانس تبلیغاتی|آژانس|کانون تبلیغاتی|کانون|صنایع غذایی|خیریه)\s+/g, '')
+      .trim();
     const parts = clean.split(/\s+/).filter(Boolean);
     if (parts.length === 0) return '—';
     if (parts.length === 1) return parts[0].slice(0, 2);
@@ -117,11 +124,22 @@
     return `<span class="co-logo-fallback ${sizeClass}" style="background:${color}">${escapeHtml(short)}</span>`;
   }
 
+  function renderProfileLogoLg(name) {
+    const meta = state.companies[name];
+    const color = (meta && meta.color) ? meta.color : hashColor(name);
+    const short = getCompanyShort(name);
+    if (meta && meta.logo) {
+      return `<img class="profile-logo-lg" src="${escapeHtml(meta.logo)}" alt="${escapeHtml(name)}" />`;
+    }
+    return `<div class="profile-logo-fallback" style="background:${color}">${escapeHtml(short)}</div>`;
+  }
+
   function renderAvatarHtml(item) {
-    if (item.image) {
+    if (item && item.image) {
       return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />`;
     }
-    return `<div class="avatar-fallback" style="background:linear-gradient(135deg, ${hashColor(item.name)}, #1e293b)">${escapeHtml(getInitials(item.name))}</div>`;
+    const name = item ? item.name : '';
+    return `<div class="avatar-fallback" style="background:linear-gradient(135deg, ${hashColor(name)}, #1e293b)">${escapeHtml(getInitials(name))}</div>`;
   }
 
   function applyTheme(theme) {
@@ -139,13 +157,303 @@
     else applyTheme('light');
   }
 
-  function setCompanyFilter(name) {
-    state.company = (state.company === name && name !== 'all') ? 'all' : name;
-    els.companySelect.value = state.company;
-    renderInsights();
+  /* ==================== HASH NAVIGATION ==================== */
+  function goHome() {
+    if (location.hash && location.hash !== '#/') {
+      location.hash = '#/';
+    } else {
+      handleRoute();
+    }
+  }
+
+  function goCompany(name) {
+    if (!name) return;
+    location.hash = `#/company/${encodeURIComponent(name)}`;
+  }
+
+  function goPerson(name) {
+    if (!name) return;
+    location.hash = `#/person/${encodeURIComponent(name)}`;
+  }
+
+  function handleRoute() {
+    const raw = (location.hash || '').replace(/^#\/?/, '');
+    if (raw.startsWith('company/')) {
+      const name = decodeURIComponent(raw.slice('company/'.length));
+      showCompanyPage(name);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    if (raw.startsWith('person/')) {
+      const name = decodeURIComponent(raw.slice('person/'.length));
+      showPersonPage(name);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    els.listShell.hidden = false;
+    els.companyProfile.hidden = true;
+    els.personProfile.hidden = true;
     render();
   }
 
+  function copyShareLink(btn) {
+    const url = location.href;
+    navigator.clipboard?.writeText(url).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'کپی شد ✓';
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    }).catch(() => {});
+  }
+
+  function buildChain(steps) {
+    const chain = [];
+    for (const s of steps) {
+      if (s.from_company && chain[chain.length - 1] !== s.from_company) chain.push(s.from_company);
+      if (s.to_company && chain[chain.length - 1] !== s.to_company) chain.push(s.to_company);
+    }
+    return chain;
+  }
+
+  /* ==================== DEDICATED COMPANY PAGE ==================== */
+  function getCompanyStats(name) {
+    const incoming = [];
+    const outgoing = [];
+    const promos = [];
+    for (const x of state.all) {
+      if (x.move_type === 'promotion') {
+        if (x.to_company === name || x.from_company === name) promos.push(x);
+      } else {
+        if (x.to_company === name) incoming.push(x);
+        if (x.from_company === name) outgoing.push(x);
+      }
+    }
+    incoming.sort((a, b) => b.date_gregorian.localeCompare(a.date_gregorian));
+    outgoing.sort((a, b) => b.date_gregorian.localeCompare(a.date_gregorian));
+    promos.sort((a, b) => b.date_gregorian.localeCompare(a.date_gregorian));
+    return { incoming, outgoing, promos };
+  }
+
+  function showCompanyPage(companyName) {
+    els.listShell.hidden = true;
+    els.personProfile.hidden = true;
+    els.companyProfile.hidden = false;
+
+    const { incoming, outgoing, promos } = getCompanyStats(companyName);
+    const net = incoming.length - outgoing.length;
+    const netLabel = net > 0 ? `+${toFaDigits(net)}` : net < 0 ? `−${toFaDigits(Math.abs(net))}` : '۰';
+    const domain = state.companies[companyName]?.domain;
+
+    const renderPersonInRow = (item) => `
+      <div class="co-person-row" data-go-person="${escapeHtml(item.name)}">
+        <div class="flow-avatar">${renderAvatarHtml(item)}</div>
+        <div class="co-person-body">
+          <div class="co-person-top">
+            <span class="co-person-name">${escapeHtml(item.name)}</span>
+            <span class="co-person-date">${escapeHtml(item.period)}</span>
+          </div>
+          <div class="co-person-role">${escapeHtml(item.to_role || 'سمت ذکر نشده')}</div>
+          ${item.from_company
+            ? `<span class="co-person-other" data-go-company="${escapeHtml(item.from_company)}">از: ${renderCompanyLogo(item.from_company, 'sm')} ${escapeHtml(item.from_company)}</span>`
+            : `<span class="co-person-other" style="opacity:.65">مبدأ ذکر نشده</span>`}
+        </div>
+      </div>`;
+
+    const renderPersonOutRow = (item) => `
+      <div class="co-person-row" data-go-person="${escapeHtml(item.name)}">
+        <div class="flow-avatar">${renderAvatarHtml(item)}</div>
+        <div class="co-person-body">
+          <div class="co-person-top">
+            <span class="co-person-name">${escapeHtml(item.name)}</span>
+            <span class="co-person-date">${escapeHtml(item.period)}</span>
+          </div>
+          <div class="co-person-role">${item.from_role ? `سمت قبلی: ${escapeHtml(item.from_role)}` : 'سمت قبلی ذکر نشده'}</div>
+          ${item.to_company
+            ? `<span class="co-person-other" data-go-company="${escapeHtml(item.to_company)}">به: ${renderCompanyLogo(item.to_company, 'sm')} ${escapeHtml(item.to_company)}</span>`
+            : ''}
+        </div>
+      </div>`;
+
+    const renderPromoRow = (item) => `
+      <div class="co-person-row" data-go-person="${escapeHtml(item.name)}">
+        <div class="flow-avatar">${renderAvatarHtml(item)}</div>
+        <div class="co-person-body">
+          <div class="co-person-top">
+            <span class="co-person-name">${escapeHtml(item.name)}</span>
+            <span class="co-person-date">${escapeHtml(item.period)}</span>
+          </div>
+          <div class="co-person-role">${escapeHtml(item.from_role || '—')} ↑ <strong>${escapeHtml(item.to_role || '—')}</strong></div>
+        </div>
+      </div>`;
+
+    els.companyProfile.innerHTML = `
+      <div class="profile-nav">
+        <button type="button" class="back-btn" id="coBackBtn">← بازگشت به همه جابه‌جایی‌ها</button>
+        <div class="profile-actions">
+          ${domain ? `<a class="ghost-btn" href="https://${escapeHtml(domain)}" target="_blank" rel="noopener noreferrer">وب‌سایت</a>` : ''}
+          <button type="button" class="ghost-btn" id="coCopyBtn">کپی لینک صفحه</button>
+        </div>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-hero-top">
+          ${renderProfileLogoLg(companyName)}
+          <div class="profile-title-block">
+            <h2>${escapeHtml(companyName)}</h2>
+            <p class="profile-subtitle">افرادی که به این شرکت پیوسته‌اند، از آن خارج شده‌اند یا در داخل مجموعه ارتقا یافته‌اند.</p>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="p-stat in"><strong>${toFaDigits(incoming.length)}</strong><span>ورودی (آمدند)</span></div>
+          <div class="p-stat out"><strong>${toFaDigits(outgoing.length)}</strong><span>خروجی (رفتند)</span></div>
+          <div class="p-stat promo"><strong>${toFaDigits(promos.length)}</strong><span>ارتقای داخلی</span></div>
+          <div class="p-stat"><strong>${netLabel}</strong><span>تراز خالص</span></div>
+        </div>
+      </div>
+
+      <div class="company-columns">
+        <div class="flow-panel">
+          <div class="flow-panel-head in">
+            <h3>افرادی که آمدند (ورودی‌ها)</h3>
+            <span class="co-chip-count">${toFaDigits(incoming.length)}</span>
+          </div>
+          <div class="panel-list">
+            ${incoming.length ? incoming.map(renderPersonInRow).join('') : '<div class="empty-panel">ورودی ثبت‌شده‌ای وجود ندارد.</div>'}
+          </div>
+        </div>
+
+        <div class="flow-panel">
+          <div class="flow-panel-head out">
+            <h3>افرادی که رفتند (خروجی‌ها)</h3>
+            <span class="co-chip-count">${toFaDigits(outgoing.length)}</span>
+          </div>
+          <div class="panel-list">
+            ${outgoing.length ? outgoing.map(renderPersonOutRow).join('') : '<div class="empty-panel">خروجی ثبت‌شده‌ای وجود ندارد.</div>'}
+          </div>
+        </div>
+
+        ${promos.length ? `
+          <div class="flow-panel promo-panel">
+            <div class="flow-panel-head promo">
+              <h3>ارتقا و تغییر سمت داخلی</h3>
+              <span class="co-chip-count">${toFaDigits(promos.length)}</span>
+            </div>
+            <div class="panel-list">
+              ${promos.map(renderPromoRow).join('')}
+            </div>
+          </div>` : ''}
+      </div>
+    `;
+
+    els.companyProfile.querySelector('#coBackBtn').addEventListener('click', goHome);
+    els.companyProfile.querySelector('#coCopyBtn').addEventListener('click', (e) => copyShareLink(e.currentTarget));
+    wireProfileLinks(els.companyProfile);
+  }
+
+  /* ==================== DEDICATED PERSON PAGE ==================== */
+  function showPersonPage(personName) {
+    els.listShell.hidden = true;
+    els.companyProfile.hidden = true;
+    els.personProfile.hidden = false;
+
+    const key = normalizeText(personName);
+    const items = (state.byName.get(key) || []).slice()
+      .sort((a, b) => a.date_gregorian.localeCompare(b.date_gregorian));
+
+    if (items.length === 0) {
+      els.personProfile.innerHTML = `
+        <div class="profile-nav">
+          <button type="button" class="back-btn" id="pBackBtn">← بازگشت</button>
+        </div>
+        <div class="empty-state">
+          <div class="empty-title">فردی با نام «${escapeHtml(personName)}» یافت نشد</div>
+          <button type="button" class="primary-btn" id="pHomeBtn">بازگشت به صفحه اصلی</button>
+        </div>`;
+      els.personProfile.querySelector('#pBackBtn').addEventListener('click', goHome);
+      els.personProfile.querySelector('#pHomeBtn').addEventListener('click', goHome);
+      return;
+    }
+
+    const latestWithImg = [...items].reverse().find((x) => x.image) || items[items.length - 1];
+    const displayName = latestWithImg.name;
+    const latest = items[items.length - 1];
+    const chain = buildChain(items);
+    const linkedinUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(displayName)}`;
+
+    const chainHtml = chain.map((co, idx) =>
+      `${idx > 0 ? '<span class="tl-chain-arrow">←</span>' : ''}<span class="card-co-pill clickable" data-go-company="${escapeHtml(co)}">${renderCompanyLogo(co, 'sm')}<span>${escapeHtml(co)}</span></span>`
+    ).join('');
+
+    const timelineHtml = items.map((s) => `
+      <div class="pt-card">
+        <div class="tl-step-head">
+          <span class="tl-step-date">${escapeHtml(s.period)} — انتشار: ${escapeHtml(s.date_jalali)} (${escapeHtml(s.date_gregorian)})</span>
+          <span class="tl-step-actions">
+            <span class="move-type-badge ${s.move_type}">${TYPE_LABELS[s.move_type] || ''}</span>
+            <a class="tl-step-link" href="${escapeHtml(s.source_url)}" target="_blank" rel="noopener noreferrer">مقاله منبع ←</a>
+          </span>
+        </div>
+        ${renderRouteBar(s, true)}
+        <p class="pt-summary">${escapeHtml(s.summary)}</p>
+      </div>`).join('');
+
+    els.personProfile.innerHTML = `
+      <div class="profile-nav">
+        <button type="button" class="back-btn" id="pBackBtn">← بازگشت به همه جابه‌جایی‌ها</button>
+        <div class="profile-actions">
+          <a class="ghost-btn" href="${escapeHtml(linkedinUrl)}" target="_blank" rel="noopener noreferrer">جستجو در لینکدین</a>
+          <button type="button" class="ghost-btn" id="pCopyBtn">کپی لینک صفحه</button>
+        </div>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-hero-top">
+          <div class="profile-photo-lg">${renderAvatarHtml(latestWithImg)}</div>
+          <div class="profile-title-block">
+            <h2>${escapeHtml(displayName)}</h2>
+            <p class="profile-subtitle">
+              آخرین موقعیت ثبت‌شده: <strong>${escapeHtml(latest.to_role || '—')}</strong>
+              ${latest.to_company ? ` در <strong>${escapeHtml(latest.to_company)}</strong>` : ''}
+            </p>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="p-stat promo"><strong>${toFaDigits(items.length)}</strong><span>گزارش ثبت‌شده</span></div>
+          <div class="p-stat in"><strong>${toFaDigits(chain.length)}</strong><span>شرکت در مسیر</span></div>
+          <div class="p-stat"><strong>${escapeHtml(items[0].period)}</strong><span>اولین گزارش</span></div>
+          <div class="p-stat"><strong>${escapeHtml(latest.period)}</strong><span>آخرین گزارش</span></div>
+        </div>
+        <div class="person-chain-box">
+          <div class="person-chain-label">مسیر کامل جابه‌جایی (روی هر شرکت کلیک کنید تا ورودی و خروجی آن شرکت را ببینید):</div>
+          <div class="tl-chain">${chainHtml}</div>
+        </div>
+      </div>
+
+      <div class="person-timeline-full">${timelineHtml}</div>
+    `;
+
+    els.personProfile.querySelector('#pBackBtn').addEventListener('click', goHome);
+    els.personProfile.querySelector('#pCopyBtn').addEventListener('click', (e) => copyShareLink(e.currentTarget));
+    wireProfileLinks(els.personProfile);
+  }
+
+  function wireProfileLinks(root) {
+    root.querySelectorAll('[data-go-company], [data-filter-co]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const co = el.dataset.goCompany || el.dataset.filterCo;
+        if (co) goCompany(co);
+      });
+    });
+    root.querySelectorAll('[data-go-person]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-go-company], [data-filter-co], a')) return;
+        const p = el.dataset.goPerson;
+        if (p) goPerson(p);
+      });
+    });
+  }
+
+  /* ==================== STATS & FILTERS ==================== */
   function renderStats() {
     const uniqueCompanies = new Set();
     for (const x of state.all) {
@@ -157,9 +465,8 @@
     els.statCompanies.textContent = toFaDigits(uniqueCompanies.size);
     els.statReports.textContent = toFaDigits(uniqueReports);
 
-    // Populate company dropdown
     const sorted = [...uniqueCompanies].sort((a, b) => a.localeCompare(b, 'fa'));
-    els.companySelect.innerHTML = `<option value="all">همه شرکت‌ها (${toFaDigits(sorted.length)})</option>` +
+    els.companySelect.innerHTML = `<option value="all">مشاهده شرکت… (${toFaDigits(sorted.length)})</option>` +
       sorted.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
   }
 
@@ -174,7 +481,7 @@
     const topFrom = [...fromCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
 
     const makeChips = (items) => items.map(([name, cnt]) => `
-      <button type="button" class="co-chip ${state.company === name ? 'active' : ''}" data-company="${escapeHtml(name)}">
+      <button type="button" class="co-chip" data-go-company="${escapeHtml(name)}">
         ${renderCompanyLogo(name, 'sm')}
         <span>${escapeHtml(name)}</span>
         <span class="co-chip-count">${toFaDigits(cnt)}</span>
@@ -182,10 +489,8 @@
 
     els.topHiring.innerHTML = makeChips(topTo);
     els.topLeaving.innerHTML = makeChips(topFrom);
-
-    document.querySelectorAll('.co-chip').forEach((btn) => {
-      btn.addEventListener('click', () => setCompanyFilter(btn.dataset.company));
-    });
+    wireProfileLinks(els.topHiring);
+    wireProfileLinks(els.topLeaving);
   }
 
   function buildPeriodChips() {
@@ -241,7 +546,7 @@
     const arrow = isPromo ? '↑' : '←';
 
     const fromHtml = hasFrom
-      ? `<div class="co-box clickable" data-filter-co="${escapeHtml(item.from_company)}" title="نمایش جابه‌جایی‌های ${escapeHtml(item.from_company)}">
+      ? `<div class="co-box clickable" data-go-company="${escapeHtml(item.from_company)}" title="صفحه شرکت ${escapeHtml(item.from_company)}">
           ${renderCompanyLogo(item.from_company, sz)}
           <div class="co-box-text">
             <div class="co-name">${escapeHtml(item.from_company)}</div>
@@ -256,7 +561,7 @@
           </div>
         </div>`;
 
-    const toHtml = `<div class="co-box to clickable" data-filter-co="${escapeHtml(item.to_company)}" title="نمایش جابه‌جایی‌های ${escapeHtml(item.to_company)}">
+    const toHtml = `<div class="co-box to clickable" data-go-company="${escapeHtml(item.to_company)}" title="صفحه شرکت ${escapeHtml(item.to_company)}">
       ${renderCompanyLogo(item.to_company, sz)}
       <div class="co-box-text">
         <div class="co-name">${escapeHtml(item.to_company || '—')}</div>
@@ -267,82 +572,67 @@
     return `<div class="route-bar">${fromHtml}<div class="route-arrow ${isPromo ? 'promotion' : ''}">${arrow}</div>${toHtml}</div>`;
   }
 
-  function wireCompanyBoxClicks(root) {
-    root.querySelectorAll('[data-filter-co]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const co = el.dataset.filterCo;
-        if (co) setCompanyFilter(co);
-      });
-    });
-  }
-
-  function openModal(item) {
-    const history = (state.byName.get(normalizeText(item.name)) || []).slice()
-      .sort((a, b) => b.date_gregorian.localeCompare(a.date_gregorian));
-    const otherMoves = history.filter((h) => h.id !== item.id);
-
-    const historyHtml = otherMoves.length
-      ? `<div class="history-box">
-          <h3>سایر جابه‌جایی‌های ثبت‌شده برای ${escapeHtml(item.name)}</h3>
-          ${otherMoves.map((h) => `
-            <div class="history-item">
-              <div class="history-item-head">
-                <span>${escapeHtml(h.period)} (${escapeHtml(h.date_jalali)})</span>
-                <span class="move-type-badge ${h.move_type}">${TYPE_LABELS[h.move_type] || ''}</span>
-              </div>
-              ${renderRouteBar(h)}
-            </div>`).join('')}
-        </div>`
-      : '';
-
-    els.modalBody.innerHTML = `
-      <div class="modal-head">
-        <div class="modal-photo">${renderAvatarHtml(item)}</div>
-        <div class="modal-title-wrap">
-          <h2 id="modalName">${escapeHtml(item.name)}</h2>
-          <div class="modal-pills">
-            <span class="move-type-badge ${item.move_type}">${TYPE_LABELS[item.move_type] || ''}</span>
-            <span class="pill">${escapeHtml(item.period)}</span>
-            <span class="pill pill-muted">${escapeHtml(item.date_jalali)}</span>
-            <span class="pill pill-muted" dir="ltr">${escapeHtml(item.date_gregorian)}</span>
-          </div>
-        </div>
-      </div>
-      <div class="modal-route">${renderRouteBar(item, true)}</div>
-      <p class="modal-summary">${escapeHtml(item.summary)}</p>
-      ${historyHtml}
-      <div class="modal-source">
-        <span>منبع: ${escapeHtml(item.source_title)}</span>
-        <a href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">مشاهده مقاله اصلی ←</a>
-      </div>
-    `;
-    wireCompanyBoxClicks(els.modalBody);
-    els.modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    els.modal.hidden = true;
-    document.body.style.overflow = '';
-  }
-
   function setView(view) {
     state.view = view;
     els.viewFlowBtn.classList.toggle('active', view === 'flow');
+    els.viewCompaniesBtn.classList.toggle('active', view === 'companies');
     els.viewTimelineBtn.classList.toggle('active', view === 'timeline');
     els.viewGridBtn.classList.toggle('active', view === 'grid');
     els.viewTableBtn.classList.toggle('active', view === 'table');
     render();
   }
 
-  function buildChain(steps) {
-    const chain = [];
-    for (const s of steps) {
-      if (s.from_company && chain[chain.length - 1] !== s.from_company) chain.push(s.from_company);
-      if (s.to_company && chain[chain.length - 1] !== s.to_company) chain.push(s.to_company);
+  function renderCompanyDirectory() {
+    const q = normalizeText(state.search);
+    const map = new Map();
+    for (const x of state.all) {
+      if (state.period !== 'all' && x.period !== state.period) continue;
+      const add = (co, field) => {
+        if (!co) return;
+        if (!map.has(co)) map.set(co, { name: co, inCount: 0, outCount: 0, promoCount: 0, people: [] });
+        const rec = map.get(co);
+        rec[field]++;
+        if (rec.people.length < 8 && !rec.people.some((p) => p.name === x.name)) rec.people.push(x);
+      };
+      if (x.move_type === 'promotion') {
+        add(x.to_company || x.from_company, 'promoCount');
+      } else {
+        add(x.to_company, 'inCount');
+        add(x.from_company, 'outCount');
+      }
     }
-    return chain;
+
+    let list = [...map.values()].filter((c) => !q || normalizeText(c.name).includes(q));
+    if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+    else list.sort((a, b) => (b.inCount + b.outCount + b.promoCount) - (a.inCount + a.outCount + a.promoCount));
+
+    els.resultsCount.textContent = `نمایش ${toFaDigits(list.length)} شرکت (روی هر شرکت کلیک کنید تا ورودی و خروجی آن را ببینید)`;
+    if (list.length === 0) { els.emptyState.hidden = false; return; }
+    els.emptyState.hidden = true;
+    els.companyDirectory.hidden = false;
+
+    els.companyDirectory.innerHTML = list.map((c) => {
+      const total = c.inCount + c.outCount + c.promoCount;
+      const avatars = c.people.slice(0, 6).map((p) => `<div class="mini-avatar" title="${escapeHtml(p.name)}">${renderAvatarHtml(p)}</div>`).join('');
+      return `
+        <article class="co-dir-card" data-go-company="${escapeHtml(c.name)}">
+          <div class="co-dir-head">
+            ${renderCompanyLogo(c.name, 'lg')}
+            <div>
+              <div class="co-dir-name">${escapeHtml(c.name)}</div>
+              <div class="co-dir-total">${toFaDigits(total)} رویداد ثبت‌شده</div>
+            </div>
+          </div>
+          <div class="co-dir-stats">
+            <div class="co-stat in"><strong>${toFaDigits(c.inCount)}</strong>ورودی</div>
+            <div class="co-stat out"><strong>${toFaDigits(c.outCount)}</strong>خروجی</div>
+            <div class="co-stat promo"><strong>${toFaDigits(c.promoCount)}</strong>ارتقا</div>
+          </div>
+          <div class="co-dir-avatars">${avatars}</div>
+        </article>`;
+    }).join('');
+
+    wireProfileLinks(els.companyDirectory);
   }
 
   function renderTimeline() {
@@ -352,7 +642,6 @@
       if (items.length < 2) continue;
       const steps = items.slice().sort((a, b) => a.date_gregorian.localeCompare(b.date_gregorian));
       if (state.withPhotoOnly && !steps.some((s) => s.image)) continue;
-      if (state.company !== 'all' && !steps.some((s) => s.from_company === state.company || s.to_company === state.company)) continue;
       if (state.period !== 'all' && !steps.some((s) => s.period === state.period)) continue;
       if (state.moveType !== 'all' && !steps.some((s) => s.move_type === state.moveType)) continue;
       if (q) {
@@ -362,19 +651,12 @@
       groups.push({ name: steps[steps.length - 1].name, steps });
     }
 
-    if (state.sort === 'name') {
-      groups.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
-    } else if (state.sort === 'oldest') {
-      groups.sort((a, b) => a.steps[0].date_gregorian.localeCompare(b.steps[0].date_gregorian));
-    } else {
-      groups.sort((a, b) => b.steps[b.steps.length - 1].date_gregorian.localeCompare(a.steps[a.steps.length - 1].date_gregorian));
-    }
+    if (state.sort === 'name') groups.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+    else if (state.sort === 'oldest') groups.sort((a, b) => a.steps[0].date_gregorian.localeCompare(b.steps[0].date_gregorian));
+    else groups.sort((a, b) => b.steps[b.steps.length - 1].date_gregorian.localeCompare(a.steps[a.steps.length - 1].date_gregorian));
 
     els.resultsCount.textContent = `نمایش ${toFaDigits(groups.length)} فرد دارای چند جابه‌جایی ثبت‌شده`;
-    if (groups.length === 0) {
-      els.emptyState.hidden = false;
-      return;
-    }
+    if (groups.length === 0) { els.emptyState.hidden = false; return; }
     els.emptyState.hidden = true;
     els.timelineList.hidden = false;
 
@@ -382,7 +664,7 @@
       const latestWithImg = [...steps].reverse().find((s) => s.image) || steps[steps.length - 1];
       const chain = buildChain(steps);
       const chainHtml = chain.map((co, idx) =>
-        `${idx > 0 ? '<span class="tl-chain-arrow">←</span>' : ''}<span class="card-co-pill clickable" data-filter-co="${escapeHtml(co)}">${renderCompanyLogo(co, 'sm')}<span>${escapeHtml(co)}</span></span>`
+        `${idx > 0 ? '<span class="tl-chain-arrow">←</span>' : ''}<span class="card-co-pill clickable" data-go-company="${escapeHtml(co)}">${renderCompanyLogo(co, 'sm')}<span>${escapeHtml(co)}</span></span>`
       ).join('');
 
       const stepsHtml = steps.map((s) => `
@@ -399,12 +681,12 @@
 
       return `
         <article class="timeline-card">
-          <div class="tl-header">
+          <div class="tl-header" data-go-person="${escapeHtml(name)}" style="cursor:pointer">
             <div class="tl-avatar">${renderAvatarHtml(latestWithImg)}</div>
             <div class="tl-head-info">
               <div class="tl-name-row">
                 <h2 class="tl-name">${escapeHtml(name)}</h2>
-                <span class="tl-count">${toFaDigits(steps.length)} گزارش</span>
+                <span class="tl-count">${toFaDigits(steps.length)} گزارش ←</span>
               </div>
               <div class="tl-chain">${chainHtml}</div>
             </div>
@@ -413,34 +695,24 @@
         </article>`;
     }).join('');
 
-    wireCompanyBoxClicks(els.timelineList);
+    wireProfileLinks(els.timelineList);
   }
 
   function render() {
     els.flowList.hidden = true;
+    els.companyDirectory.hidden = true;
     els.timelineList.hidden = true;
     els.cardsGrid.hidden = true;
     els.tableWrap.hidden = true;
+    els.activeCompanyPill.hidden = true;
 
-    if (state.company !== 'all') {
-      els.activeCompanyPill.hidden = false;
-      els.activeCompanyLabel.textContent = `شرکت: ${state.company}`;
-    } else {
-      els.activeCompanyPill.hidden = true;
-    }
-
-    if (state.view === 'timeline') {
-      renderTimeline();
-      return;
-    }
+    if (state.view === 'companies') { renderCompanyDirectory(); return; }
+    if (state.view === 'timeline') { renderTimeline(); return; }
 
     const list = getFiltered();
     els.resultsCount.textContent = `نمایش ${toFaDigits(list.length)} مورد از ${toFaDigits(state.all.length)} جابه‌جایی`;
 
-    if (list.length === 0) {
-      els.emptyState.hidden = false;
-      return;
-    }
+    if (list.length === 0) { els.emptyState.hidden = false; return; }
     els.emptyState.hidden = true;
 
     if (state.view === 'flow') {
@@ -448,14 +720,14 @@
       els.flowList.innerHTML = list.map((item) => {
         const count = (state.byName.get(normalizeText(item.name)) || []).length;
         return `
-          <article class="flow-row" data-id="${item.id}" tabindex="0" role="button">
+          <article class="flow-row" data-go-person="${escapeHtml(item.name)}" tabindex="0" role="button">
             <div class="flow-person">
               <div class="flow-avatar">${renderAvatarHtml(item)}</div>
               <div class="flow-person-info">
                 <div class="flow-name">${escapeHtml(item.name)}</div>
                 <div class="flow-sub">
                   <span class="move-type-badge ${item.move_type}">${TYPE_LABELS[item.move_type] || ''}</span>
-                  ${count > 1 ? `<span>• ${toFaDigits(count)} رکورد</span>` : ''}
+                  ${count > 1 ? `<span>• ${toFaDigits(count)} گزارش</span>` : ''}
                 </div>
               </div>
             </div>
@@ -466,18 +738,13 @@
             </div>
           </article>`;
       }).join('');
-
-      wireCompanyBoxClicks(els.flowList);
-      els.flowList.querySelectorAll('.flow-row').forEach((row) => {
-        const item = state.all.find((x) => x.id === Number(row.dataset.id));
-        row.addEventListener('click', () => openModal(item));
-      });
+      wireProfileLinks(els.flowList);
     } else if (state.view === 'grid') {
       els.cardsGrid.hidden = false;
       els.cardsGrid.innerHTML = list.map((item) => {
         const count = (state.byName.get(normalizeText(item.name)) || []).length;
         return `
-          <article class="card" data-id="${item.id}" tabindex="0" role="button">
+          <article class="card" data-go-person="${escapeHtml(item.name)}" tabindex="0" role="button">
             <div class="card-media">
               ${renderAvatarHtml(item)}
               <span class="card-badge">${escapeHtml(item.period)}</span>
@@ -486,26 +753,22 @@
             <div class="card-body">
               <h2 class="card-name">${escapeHtml(item.name)}</h2>
               <div class="card-route">
-                ${item.from_company ? `<span class="card-co-pill">${renderCompanyLogo(item.from_company, 'sm')}<span>${escapeHtml(item.from_company)}</span></span><span class="card-arrow">←</span>` : ''}
-                <span class="card-co-pill to">${renderCompanyLogo(item.to_company, 'sm')}<span>${escapeHtml(item.to_company || '—')}</span></span>
+                ${item.from_company ? `<span class="card-co-pill" data-go-company="${escapeHtml(item.from_company)}">${renderCompanyLogo(item.from_company, 'sm')}<span>${escapeHtml(item.from_company)}</span></span><span class="card-arrow">←</span>` : ''}
+                <span class="card-co-pill to" data-go-company="${escapeHtml(item.to_company)}">${renderCompanyLogo(item.to_company, 'sm')}<span>${escapeHtml(item.to_company || '—')}</span></span>
               </div>
               <p class="card-summary">${escapeHtml(item.summary)}</p>
               <div class="card-footer">
                 <span>${escapeHtml(item.date_jalali)}</span>
-                <span class="card-source">جزئیات ←</span>
+                <span class="card-source">صفحه فرد ←</span>
               </div>
             </div>
           </article>`;
       }).join('');
-
-      els.cardsGrid.querySelectorAll('.card').forEach((card) => {
-        const item = state.all.find((x) => x.id === Number(card.dataset.id));
-        card.addEventListener('click', () => openModal(item));
-      });
+      wireProfileLinks(els.cardsGrid);
     } else {
       els.tableWrap.hidden = false;
       els.tableBody.innerHTML = list.map((item) => `
-        <tr data-id="${item.id}">
+        <tr data-go-person="${escapeHtml(item.name)}">
           <td>
             <div class="table-person">
               <div class="table-avatar">${renderAvatarHtml(item)}</div>
@@ -517,20 +780,16 @@
           </td>
           <td>
             ${item.from_company
-              ? `<div class="table-co">${renderCompanyLogo(item.from_company, 'sm')}<div><strong>${escapeHtml(item.from_company)}</strong><span class="table-co-role">${escapeHtml(item.from_role || '')}</span></div></div>`
+              ? `<div class="table-co" data-go-company="${escapeHtml(item.from_company)}" style="cursor:pointer">${renderCompanyLogo(item.from_company, 'sm')}<div><strong>${escapeHtml(item.from_company)}</strong><span class="table-co-role">${escapeHtml(item.from_role || '')}</span></div></div>`
               : '<span style="color:var(--text-subtle)">—</span>'}
           </td>
           <td>
-            <div class="table-co">${renderCompanyLogo(item.to_company, 'sm')}<div><strong>${escapeHtml(item.to_company || '—')}</strong><span class="table-co-role">${escapeHtml(item.to_role || '')}</span></div></div>
+            <div class="table-co" data-go-company="${escapeHtml(item.to_company)}" style="cursor:pointer">${renderCompanyLogo(item.to_company, 'sm')}<div><strong>${escapeHtml(item.to_company || '—')}</strong><span class="table-co-role">${escapeHtml(item.to_role || '')}</span></div></div>
           </td>
           <td class="table-date">${escapeHtml(item.period)}<span class="table-date-sub">${escapeHtml(item.date_jalali)}</span></td>
           <td><a href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">منبع</a></td>
         </tr>`).join('');
-
-      els.tableBody.querySelectorAll('tr').forEach((row) => {
-        const item = state.all.find((x) => x.id === Number(row.dataset.id));
-        row.addEventListener('click', (e) => { if (!e.target.closest('a')) openModal(item); });
-      });
+      wireProfileLinks(els.tableBody);
     }
   }
 
@@ -551,6 +810,8 @@
   }
 
   function wireEvents() {
+    window.addEventListener('hashchange', handleRoute);
+
     els.searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
       els.clearSearch.hidden = !state.search;
@@ -564,14 +825,17 @@
       render();
     });
     els.companySelect.addEventListener('change', (e) => {
-      state.company = e.target.value;
-      renderInsights();
-      render();
+      const val = e.target.value;
+      if (val && val !== 'all') {
+        goCompany(val);
+        e.target.value = 'all';
+      }
     });
-    els.clearCompanyBtn.addEventListener('click', () => setCompanyFilter('all'));
+    els.clearCompanyBtn.addEventListener('click', () => { state.company = 'all'; render(); });
     els.sortSelect.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
     els.withPhotoOnly.addEventListener('change', (e) => { state.withPhotoOnly = e.target.checked; render(); });
     els.viewFlowBtn.addEventListener('click', () => setView('flow'));
+    els.viewCompaniesBtn.addEventListener('click', () => setView('companies'));
     els.viewTimelineBtn.addEventListener('click', () => setView('timeline'));
     els.viewGridBtn.addEventListener('click', () => setView('grid'));
     els.viewTableBtn.addEventListener('click', () => setView('table'));
@@ -594,13 +858,9 @@
       els.withPhotoOnly.checked = false;
       document.querySelectorAll('.type-pill').forEach((b) => b.classList.toggle('active', b.dataset.type === 'all'));
       buildPeriodChips();
-      renderInsights();
       render();
     });
     els.exportCsvBtn.addEventListener('click', exportCsv);
-    els.modalClose.addEventListener('click', closeModal);
-    els.modal.addEventListener('click', (e) => { if (e.target.dataset.closeModal === 'true') closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !els.modal.hidden) closeModal(); });
     els.themeToggle.addEventListener('click', () => {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
@@ -627,7 +887,7 @@
       const multiCount = [...state.byName.values()].filter((arr) => arr.length >= 2).length;
       els.viewTimelineBtn.textContent = `مسیر شغلی (${toFaDigits(multiCount)})`;
       buildPeriodChips();
-      render();
+      handleRoute();
     } catch (err) {
       els.resultsCount.textContent = 'خطا در بارگذاری داده‌ها.';
       console.error(err);

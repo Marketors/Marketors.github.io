@@ -54,109 +54,117 @@
   </header>
 
   <main class="container main-content">
-    <section class="insights-grid" aria-label="جریان شرکت‌ها در یک نگاه">
-      <div class="insight-card">
-        <div class="insight-head">
-          <span class="insight-title">بیشترین جذب (مقصد)</span>
-          <span class="insight-sub">روی هر شرکت کلیک کنید</span>
+    <div id="listShell">
+      <section class="insights-grid" aria-label="جریان شرکت‌ها در یک نگاه">
+        <div class="insight-card">
+          <div class="insight-head">
+            <span class="insight-title">بیشترین جذب (مقصد)</span>
+            <span class="insight-sub">کلیک = صفحه شرکت (ورودی و خروجی)</span>
+          </div>
+          <div id="topHiring" class="company-chips"></div>
         </div>
-        <div id="topHiring" class="company-chips"></div>
-      </div>
-      <div class="insight-card">
-        <div class="insight-head">
-          <span class="insight-title">بیشترین خروج (مبدأ)</span>
-          <span class="insight-sub">روی هر شرکت کلیک کنید</span>
+        <div class="insight-card">
+          <div class="insight-head">
+            <span class="insight-title">بیشترین خروج (مبدأ)</span>
+            <span class="insight-sub">کلیک = صفحه شرکت (ورودی و خروجی)</span>
+          </div>
+          <div id="topLeaving" class="company-chips"></div>
         </div>
-        <div id="topLeaving" class="company-chips"></div>
-      </div>
-    </section>
+      </section>
 
-    <section class="toolbar" aria-label="جستجو و فیلتر">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <input id="searchInput" type="search" placeholder="جستجو: نام فرد، شرکت مبدأ/مقصد یا سمت (مثلاً: دیجی‌کالا، یکتانت، CMO)…" autocomplete="off" />
-        <button id="clearSearch" class="clear-btn" type="button" hidden aria-label="پاک کردن جستجو">×</button>
-      </div>
-
-      <div class="toolbar-controls">
-        <select id="companySelect" class="select-input" aria-label="فیلتر شرکت">
-          <option value="all">همه شرکت‌ها</option>
-        </select>
-
-        <select id="sortSelect" class="select-input" aria-label="مرتب‌سازی">
-          <option value="newest">جدیدترین گزارش</option>
-          <option value="oldest">قدیمی‌ترین گزارش</option>
-          <option value="name">بر اساس نام (الف تا ی)</option>
-          <option value="to_company">بر اساس شرکت مقصد</option>
-        </select>
-
-        <div class="view-toggle" role="group" aria-label="نحوه نمایش">
-          <button id="viewFlowBtn" class="toggle-btn active" type="button" title="نمای سریع مبدأ به مقصد">یک نگاه</button>
-          <button id="viewTimelineBtn" class="toggle-btn" type="button" title="مسیر شغلی افراد دارای چند گزارش">مسیر شغلی</button>
-          <button id="viewGridBtn" class="toggle-btn" type="button" title="نمایش کارتی">کارت</button>
-          <button id="viewTableBtn" class="toggle-btn" type="button" title="نمایش جدولی">جدول</button>
+      <section class="toolbar" aria-label="جستجو و فیلتر">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="جستجو: نام فرد، شرکت مبدأ/مقصد یا سمت (مثلاً: دیجی‌کالا، یکتانت، CMO)…" autocomplete="off" />
+          <button id="clearSearch" class="clear-btn" type="button" hidden aria-label="پاک کردن جستجو">×</button>
         </div>
 
-        <button id="exportCsvBtn" class="ghost-btn" type="button" title="دانلود خروجی CSV">CSV</button>
-        <a href="data/people.json" download="people.json" class="ghost-btn" title="دانلود فایل JSON">JSON</a>
-      </div>
-    </section>
+        <div class="toolbar-controls">
+          <select id="companySelect" class="select-input" aria-label="فیلتر شرکت">
+            <option value="all">همه شرکت‌ها</option>
+          </select>
 
-    <section class="chips-section" aria-label="فیلتر بر اساس دوره">
-      <div id="periodChips" class="chips-row"></div>
-    </section>
+          <select id="sortSelect" class="select-input" aria-label="مرتب‌سازی">
+            <option value="newest">جدیدترین گزارش</option>
+            <option value="oldest">قدیمی‌ترین گزارش</option>
+            <option value="name">بر اساس نام (الف تا ی)</option>
+            <option value="to_company">بر اساس شرکت مقصد</option>
+          </select>
 
-    <div class="results-meta">
-      <div class="results-meta-left">
-        <span id="resultsCount">در حال بارگذاری اطلاعات…</span>
-        <span id="activeCompanyPill" class="active-filter-pill" hidden>
-          <span id="activeCompanyLabel"></span>
-          <button id="clearCompanyBtn" type="button" aria-label="حذف فیلتر شرکت">×</button>
-        </span>
-      </div>
-      <div class="results-meta-right">
-        <div class="type-pills" role="group" aria-label="نوع تغییر">
-          <button type="button" class="type-pill active" data-type="all">همه</button>
-          <button type="button" class="type-pill" data-type="move">جابه‌جایی</button>
-          <button type="button" class="type-pill" data-type="promotion">ارتقا</button>
-          <button type="button" class="type-pill" data-type="new">فقط مقصد</button>
+          <div class="view-toggle" role="group" aria-label="نحوه نمایش">
+            <button id="viewFlowBtn" class="toggle-btn active" type="button" title="نمای سریع مبدأ به مقصد">یک نگاه</button>
+            <button id="viewCompaniesBtn" class="toggle-btn" type="button" title="ورودی و خروجی همه شرکت‌ها">شرکت‌ها</button>
+            <button id="viewTimelineBtn" class="toggle-btn" type="button" title="مسیر شغلی افراد دارای چند گزارش">مسیر شغلی</button>
+            <button id="viewGridBtn" class="toggle-btn" type="button" title="نمایش کارتی">کارت</button>
+            <button id="viewTableBtn" class="toggle-btn" type="button" title="نمایش جدولی">جدول</button>
+          </div>
+
+          <button id="exportCsvBtn" class="ghost-btn" type="button" title="دانلود خروجی CSV">CSV</button>
+          <a href="data/people.json" download="people.json" class="ghost-btn" title="دانلود فایل JSON">JSON</a>
         </div>
-        <label class="checkbox-label">
-          <input type="checkbox" id="withPhotoOnly" />
-          <span>فقط دارای تصویر</span>
-        </label>
+      </section>
+
+      <section class="chips-section" aria-label="فیلتر بر اساس دوره">
+        <div id="periodChips" class="chips-row"></div>
+      </section>
+
+      <div class="results-meta">
+        <div class="results-meta-left">
+          <span id="resultsCount">در حال بارگذاری اطلاعات…</span>
+          <span id="activeCompanyPill" class="active-filter-pill" hidden>
+            <span id="activeCompanyLabel"></span>
+            <button id="clearCompanyBtn" type="button" aria-label="حذف فیلتر شرکت">×</button>
+          </span>
+        </div>
+        <div class="results-meta-right">
+          <div class="type-pills" role="group" aria-label="نوع تغییر">
+            <button type="button" class="type-pill active" data-type="all">همه</button>
+            <button type="button" class="type-pill" data-type="move">جابه‌جایی</button>
+            <button type="button" class="type-pill" data-type="promotion">ارتقا</button>
+            <button type="button" class="type-pill" data-type="new">فقط مقصد</button>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="withPhotoOnly" />
+            <span>فقط دارای تصویر</span>
+          </label>
+        </div>
+      </div>
+
+      <section id="flowList" class="flow-list" aria-live="polite"></section>
+
+      <section id="companyDirectory" class="company-directory" hidden aria-live="polite"></section>
+
+      <section id="timelineList" class="timeline-list" hidden aria-live="polite"></section>
+
+      <section id="cardsGrid" class="cards-grid" hidden aria-live="polite"></section>
+
+      <section id="tableWrap" class="table-wrap" hidden aria-live="polite">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>فرد</th>
+              <th>از کجا (مبدأ)</th>
+              <th>به کجا (مقصد)</th>
+              <th>دوره / تاریخ</th>
+              <th>منبع</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-title">موردی پیدا نشد</div>
+        <p>عبارت جستجو را تغییر دهید یا فیلترها را پاک کنید.</p>
+        <button id="resetFiltersBtn" class="primary-btn" type="button">نمایش همه موارد</button>
       </div>
     </div>
 
-    <section id="flowList" class="flow-list" aria-live="polite"></section>
-
-    <section id="timelineList" class="timeline-list" hidden aria-live="polite"></section>
-
-    <section id="cardsGrid" class="cards-grid" hidden aria-live="polite"></section>
-
-    <section id="tableWrap" class="table-wrap" hidden aria-live="polite">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>فرد</th>
-            <th>از کجا (مبدأ)</th>
-            <th>به کجا (مقصد)</th>
-            <th>دوره / تاریخ</th>
-            <th>منبع</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </section>
-
-    <div id="emptyState" class="empty-state" hidden>
-      <div class="empty-title">موردی پیدا نشد</div>
-      <p>عبارت جستجو را تغییر دهید یا فیلترها را پاک کنید.</p>
-      <button id="resetFiltersBtn" class="primary-btn" type="button">نمایش همه موارد</button>
-    </div>
+    <section id="companyProfile" class="profile-page" hidden aria-live="polite"></section>
+    <section id="personProfile" class="profile-page" hidden aria-live="polite"></section>
   </main>
 
   <footer class="site-footer">
