@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>آرشیو جابه‌جایی‌های کامیونیتی مارکتینگ ایران</title>
-  <meta name="description" content="آرشیو اسامی، تاریخ و تصاویر جابه‌جایی‌های کامیونیتی مارکتینگ ایران، گردآوری‌شده از گزارش‌های دی‌ام برد." />
+  <meta name="description" content="نمایش در یک نگاه جابه‌جایی‌های کامیونیتی مارکتینگ ایران با لوگو شرکت‌ها، مبدأ و مقصد، تاریخ و تصویر." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -28,7 +28,7 @@
 
       <h1 class="hero-title">آرشیو جابه‌جایی‌های کامیونیتی مارکتینگ ایران</h1>
       <p class="hero-subtitle">
-        مجموعه‌ای منظم از اسامی، تاریخ‌ها و تصاویر مدیران و متخصصان بازاریابی و ارتباطات، گردآوری‌شده از گزارش‌های ماهانه رسانه
+        مشاهده در یک نگاه مسیر جابه‌جایی مدیران و متخصصان مارکتینگ — از کدام شرکت به کدام شرکت، همراه با لوگو، تاریخ و تصویر، گردآوری‌شده از
         <a href="https://dmboard.media/" target="_blank" rel="noopener noreferrer">دی‌ام برد (DMBoard)</a>.
       </p>
 
@@ -38,8 +38,8 @@
           <div class="stat-label">تعداد جابه‌جایی‌ها</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" id="statPeople">—</div>
-          <div class="stat-label">افراد یکتا</div>
+          <div class="stat-value" id="statCompanies">—</div>
+          <div class="stat-label">شرکت‌های یکتا</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="statReports">—</div>
@@ -54,25 +54,48 @@
   </header>
 
   <main class="container main-content">
+    <section class="insights-grid" aria-label="جریان شرکت‌ها در یک نگاه">
+      <div class="insight-card">
+        <div class="insight-head">
+          <span class="insight-title">بیشترین جذب (مقصد)</span>
+          <span class="insight-sub">روی هر شرکت کلیک کنید</span>
+        </div>
+        <div id="topHiring" class="company-chips"></div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-head">
+          <span class="insight-title">بیشترین خروج (مبدأ)</span>
+          <span class="insight-sub">روی هر شرکت کلیک کنید</span>
+        </div>
+        <div id="topLeaving" class="company-chips"></div>
+      </div>
+    </section>
+
     <section class="toolbar" aria-label="جستجو و فیلتر">
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="searchInput" type="search" placeholder="جستجو بر اساس نام، شرکت یا سمت (مثلاً: دیجی‌کالا، CMO، امین سمیعی)…" autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="جستجو: نام فرد، شرکت مبدأ/مقصد یا سمت (مثلاً: دیجی‌کالا، یکتانت، CMO)…" autocomplete="off" />
         <button id="clearSearch" class="clear-btn" type="button" hidden aria-label="پاک کردن جستجو">×</button>
       </div>
 
       <div class="toolbar-controls">
+        <select id="companySelect" class="select-input" aria-label="فیلتر شرکت">
+          <option value="all">همه شرکت‌ها</option>
+        </select>
+
         <select id="sortSelect" class="select-input" aria-label="مرتب‌سازی">
           <option value="newest">جدیدترین گزارش</option>
           <option value="oldest">قدیمی‌ترین گزارش</option>
           <option value="name">بر اساس نام (الف تا ی)</option>
+          <option value="to_company">بر اساس شرکت مقصد</option>
         </select>
 
         <div class="view-toggle" role="group" aria-label="نحوه نمایش">
-          <button id="viewGridBtn" class="toggle-btn active" type="button" title="نمایش کارتی">کارت</button>
+          <button id="viewFlowBtn" class="toggle-btn active" type="button" title="نمای سریع مبدأ به مقصد">یک نگاه</button>
+          <button id="viewGridBtn" class="toggle-btn" type="button" title="نمایش کارتی">کارت</button>
           <button id="viewTableBtn" class="toggle-btn" type="button" title="نمایش جدولی">جدول</button>
         </div>
 
@@ -86,23 +109,39 @@
     </section>
 
     <div class="results-meta">
-      <span id="resultsCount">در حال بارگذاری اطلاعات…</span>
-      <label class="checkbox-label">
-        <input type="checkbox" id="withPhotoOnly" />
-        <span>فقط دارای تصویر</span>
-      </label>
+      <div class="results-meta-left">
+        <span id="resultsCount">در حال بارگذاری اطلاعات…</span>
+        <span id="activeCompanyPill" class="active-filter-pill" hidden>
+          <span id="activeCompanyLabel"></span>
+          <button id="clearCompanyBtn" type="button" aria-label="حذف فیلتر شرکت">×</button>
+        </span>
+      </div>
+      <div class="results-meta-right">
+        <div class="type-pills" role="group" aria-label="نوع تغییر">
+          <button type="button" class="type-pill active" data-type="all">همه</button>
+          <button type="button" class="type-pill" data-type="move">جابه‌جایی</button>
+          <button type="button" class="type-pill" data-type="promotion">ارتقا</button>
+          <button type="button" class="type-pill" data-type="new">فقط مقصد</button>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="withPhotoOnly" />
+          <span>فقط دارای تصویر</span>
+        </label>
+      </div>
     </div>
 
-    <section id="cardsGrid" class="cards-grid" aria-live="polite"></section>
+    <section id="flowList" class="flow-list" aria-live="polite"></section>
+
+    <section id="cardsGrid" class="cards-grid" hidden aria-live="polite"></section>
 
     <section id="tableWrap" class="table-wrap" hidden aria-live="polite">
       <table class="data-table">
         <thead>
           <tr>
-            <th>تصویر</th>
-            <th>نام</th>
+            <th>فرد</th>
+            <th>از کجا (مبدأ)</th>
+            <th>به کجا (مقصد)</th>
             <th>دوره / تاریخ</th>
-            <th>شرح جابه‌جایی</th>
             <th>منبع</th>
           </tr>
         </thead>
@@ -122,10 +161,11 @@
       <p>
         منبع داده‌ها و تصاویر: گزارش‌های منتشرشده در
         <a href="https://dmboard.media/" target="_blank" rel="noopener noreferrer">دی‌ام برد (DMBoard)</a>.
-        این صفحه صرفاً جهت آرشیو و دسترسی ساده‌تر جامعه مارکتینگ تهیه شده است.
       </p>
       <p class="footer-links">
         <a href="data/people.json" target="_blank" rel="noopener noreferrer">داده خام JSON</a>
+        <span>•</span>
+        <a href="data/companies.json" target="_blank" rel="noopener noreferrer">فهرست شرکت‌ها</a>
         <span>•</span>
         <a href="https://github.com/Marketors/Marketors.github.io" target="_blank" rel="noopener noreferrer">مخزن GitHub</a>
       </p>

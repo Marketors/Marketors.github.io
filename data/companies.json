@@ -1,0 +1,932 @@
+{
+  "دیجی‌شهر": {
+    "logo": "",
+    "color": "#0f766e",
+    "short": "DS",
+    "domain": "digishahr.com"
+  },
+  "پیندو": {
+    "logo": "",
+    "color": "#f43f5e",
+    "short": "PN",
+    "domain": "pindo.ir"
+  },
+  "دیجی‌کالا": {
+    "logo": "assets/logos/logo_ffa9d56e.png",
+    "color": "#ef394e",
+    "short": "DK",
+    "domain": "digikala.com"
+  },
+  "اسنپ‌اکسپرس": {
+    "logo": "",
+    "color": "#f59e0b",
+    "short": "SE",
+    "domain": "snappexpress.ir"
+  },
+  "اسنپ": {
+    "logo": "assets/logos/logo_79045ed2.png",
+    "color": "#21aa58",
+    "short": "SN",
+    "domain": "snapp.ir"
+  },
+  "اسنپ‌فود": {
+    "logo": "assets/logos/logo_be12569b.png",
+    "color": "#ff00a6",
+    "short": "SF",
+    "domain": "snappfood.ir"
+  },
+  "دیجی‌اکسپرس": {
+    "logo": "assets/logos/logo_e59ce80c.png",
+    "color": "#ef394e",
+    "short": "DE",
+    "domain": "digiexpress.ir"
+  },
+  "دیجی‌کالاجت": {
+    "logo": "assets/logos/logo_49dcefca.png",
+    "color": "#ef394e",
+    "short": "DJ",
+    "domain": "digikalajet.com"
+  },
+  "اسنپ‌پی": {
+    "logo": "assets/logos/logo_d4b05568.png",
+    "color": "#0ea5e9",
+    "short": "SP",
+    "domain": "snapppay.ir"
+  },
+  "فیدیبو": {
+    "logo": "assets/logos/logo_c8e4d27c.png",
+    "color": "#0284c7",
+    "short": "FD",
+    "domain": "fidibo.com"
+  },
+  "اسنپ‌مارکت": {
+    "logo": "assets/logos/logo_e1da0f4d.png",
+    "color": "#f97316",
+    "short": "SM",
+    "domain": "snapp.market"
+  },
+  "دیجی‌پی": {
+    "logo": "assets/logos/logo_a0e4fb81.png",
+    "color": "#0040ff",
+    "short": "DP",
+    "domain": "mydigipay.com"
+  },
+  "اسنپ‌گروسری": {
+    "logo": "assets/logos/logo_e976717b.png",
+    "color": "#16a34a",
+    "short": "SG",
+    "domain": "snappfood.ir"
+  },
+  "اسنپ‌شاپ": {
+    "logo": "assets/logos/logo_7d841bb1.png",
+    "color": "#e11d48",
+    "short": "SS",
+    "domain": "snappshop.ir"
+  },
+  "اسنپ‌کیچن": {
+    "logo": "assets/logos/logo_e968e942.png",
+    "color": "#dc2626",
+    "short": "SK",
+    "domain": "snappfood.ir"
+  },
+  "مگنت": {
+    "logo": "",
+    "color": "#06b6d4",
+    "short": "MG",
+    "domain": "magnetadservice.com"
+  },
+  "تپسل": {
+    "logo": "assets/logos/logo_951e49bd.png",
+    "color": "#2563eb",
+    "short": "TS",
+    "domain": "tapsell.ir"
+  },
+  "تپسی": {
+    "logo": "assets/logos/logo_0e16759f.png",
+    "color": "#ff5722",
+    "short": "TP",
+    "domain": "tapsi.ir"
+  },
+  "علی‌بابا": {
+    "logo": "assets/logos/logo_1b0f1da0.png",
+    "color": "#fdb713",
+    "short": "AB",
+    "domain": "alibaba.ir"
+  },
+  "تپسی‌شاپ": {
+    "logo": "assets/logos/logo_65564842.png",
+    "color": "#ff5722",
+    "short": "TS",
+    "domain": "tapsi.shop"
+  },
+  "متریکس": {
+    "logo": "assets/logos/logo_51c64a31.png",
+    "color": "#7c3aed",
+    "short": "MX",
+    "domain": "metrix.ir"
+  },
+  "شیپور": {
+    "logo": "assets/logos/logo_db05e130.png",
+    "color": "#0084ff",
+    "short": "SH",
+    "domain": "sheypoor.com"
+  },
+  "یکتانت": {
+    "logo": "assets/logos/logo_03641a25.png",
+    "color": "#f59e0b",
+    "short": "YN",
+    "domain": "yektanet.com"
+  },
+  "دیوار": {
+    "logo": "assets/logos/logo_96edd07b.png",
+    "color": "#a62626",
+    "short": "DV",
+    "domain": "divar.ir"
+  },
+  "جاباما": {
+    "logo": "assets/logos/logo_e4d046c5.png",
+    "color": "#fb923c",
+    "short": "JB",
+    "domain": "jabama.com"
+  },
+  "تریبون": {
+    "logo": "assets/logos/logo_dae8b8ab.png",
+    "color": "#4f46e5",
+    "short": "TR",
+    "domain": "triboon.net"
+  },
+  "شب": {
+    "logo": "assets/logos/logo_28162767.png",
+    "color": "#0d9488",
+    "short": "SB",
+    "domain": "shab.ir"
+  },
+  "سفرمارکت": {
+    "logo": "assets/logos/logo_1b9b1a48.png",
+    "color": "#0284c7",
+    "short": "SM",
+    "domain": "safarmarket.com"
+  },
+  "فیلیمو": {
+    "logo": "assets/logos/logo_f63e4a9f.png",
+    "color": "#f59e0b",
+    "short": "FM",
+    "domain": "filimo.com"
+  },
+  "اتاقک": {
+    "logo": "assets/logos/logo_49ead727.png",
+    "color": "#ef4444",
+    "short": "OT",
+    "domain": "otaghak.com"
+  },
+  "فلای‌تودی": {
+    "logo": "assets/logos/logo_91775133.png",
+    "color": "#2563eb",
+    "short": "FT",
+    "domain": "flytoday.ir"
+  },
+  "مستر بلیط": {
+    "logo": "assets/logos/logo_d59d1423.png",
+    "color": "#0ea5e9",
+    "short": "MB",
+    "domain": "mrbilit.com"
+  },
+  "اکالا": {
+    "logo": "assets/logos/logo_6cd52a95.png",
+    "color": "#f01436",
+    "short": "OK",
+    "domain": "okala.com"
+  },
+  "فلایتیو": {
+    "logo": "assets/logos/logo_fe7e301a.png",
+    "color": "#1d4ed8",
+    "short": "FL",
+    "domain": "flightio.com"
+  },
+  "فیلم‌نت": {
+    "logo": "assets/logos/logo_dc4d2dbd.png",
+    "color": "#e11d48",
+    "short": "FN",
+    "domain": "filmnet.ir"
+  },
+  "ازکی": {
+    "logo": "assets/logos/logo_4b959c36.png",
+    "color": "#0095ff",
+    "short": "AZ",
+    "domain": "azki.com"
+  },
+  "آسان‌پرداخت (آپ)": {
+    "logo": "",
+    "color": "#e11d48",
+    "short": "AP",
+    "domain": "asanpardakht.ir"
+  },
+  "نماوا": {
+    "logo": "assets/logos/logo_bb04c9ac.png",
+    "color": "#1993ff",
+    "short": "NM",
+    "domain": "namava.ir"
+  },
+  "ازکی‌سرمایه": {
+    "logo": "assets/logos/logo_4a669b75.png",
+    "color": "#0284c7",
+    "short": "AS",
+    "domain": "azkisarmayeh.com"
+  },
+  "والکس": {
+    "logo": "assets/logos/logo_d98aee6c.png",
+    "color": "#1e40af",
+    "short": "WX",
+    "domain": "wallex.ir"
+  },
+  "نوبیتکس": {
+    "logo": "assets/logos/logo_9110e7fe.png",
+    "color": "#7c3aed",
+    "short": "NB",
+    "domain": "nobitex.ir"
+  },
+  "کیپا": {
+    "logo": "",
+    "color": "#7c3aed",
+    "short": "KP",
+    "domain": "kipa.ir"
+  },
+  "سرمایکس": {
+    "logo": "assets/logos/logo_fcca782e.png",
+    "color": "#14b8a6",
+    "short": "SX",
+    "domain": "sarmayex.com"
+  },
+  "اکسکوینو": {
+    "logo": "assets/logos/logo_1e916a66.png",
+    "color": "#2563eb",
+    "short": "EX",
+    "domain": "excoino.com"
+  },
+  "تارا": {
+    "logo": "assets/logos/logo_7a93cdc3.png",
+    "color": "#2563eb",
+    "short": "TR",
+    "domain": "tara360.ir"
+  },
+  "آبان‌تتر": {
+    "logo": "assets/logos/logo_697cb986.png",
+    "color": "#0ea5e9",
+    "short": "AT",
+    "domain": "abantether.com"
+  },
+  "بیت‌پین": {
+    "logo": "assets/logos/logo_75b8e233.png",
+    "color": "#10b981",
+    "short": "BP",
+    "domain": "bitpin.ir"
+  },
+  "ازکی‌وام": {
+    "logo": "assets/logos/logo_4c395667.png",
+    "color": "#1e3a8a",
+    "short": "AV",
+    "domain": "azkivam.com"
+  },
+  "بیمه سامان": {
+    "logo": "",
+    "color": "#0284c7",
+    "short": "BS",
+    "domain": "samaninsurance.ir"
+  },
+  "لندو": {
+    "logo": "assets/logos/logo_6b046476.png",
+    "color": "#0ea5e9",
+    "short": "LD",
+    "domain": "lendo.ir"
+  },
+  "بیمه‌بازار": {
+    "logo": "assets/logos/logo_e3c0ff06.png",
+    "color": "#2563eb",
+    "short": "BB",
+    "domain": "bimebazar.com"
+  },
+  "سبدگردان ویستا": {
+    "logo": "",
+    "color": "#1e3a8a",
+    "short": "VS",
+    "domain": "vistacapital.ir"
+  },
+  "کارگزاری آگاه": {
+    "logo": "assets/logos/logo_2750063b.png",
+    "color": "#1d4ed8",
+    "short": "AG",
+    "domain": "agah.com"
+  },
+  "آسان‌بیمه": {
+    "logo": "",
+    "color": "#0d9488",
+    "short": "AB",
+    "domain": "asanbime.com"
+  },
+  "کارگزاری مفید": {
+    "logo": "assets/logos/logo_37ce0e3b.png",
+    "color": "#0284c7",
+    "short": "MF",
+    "domain": "emofid.com"
+  },
+  "کاریزما": {
+    "logo": "assets/logos/logo_a5aad751.png",
+    "color": "#047857",
+    "short": "CH",
+    "domain": "charisma.ir"
+  },
+  "طلاین": {
+    "logo": "",
+    "color": "#b45309",
+    "short": "TL",
+    "domain": "talayn.ir"
+  },
+  "ملی‌گلد": {
+    "logo": "assets/logos/logo_5b69e154.png",
+    "color": "#d97706",
+    "short": "MG",
+    "domain": "melligold.com"
+  },
+  "باجت": {
+    "logo": "assets/logos/logo_643ef314.png",
+    "color": "#2563eb",
+    "short": "BJ",
+    "domain": "bajet.ir"
+  },
+  "تومن‌پی": {
+    "logo": "assets/logos/logo_1edc4adf.png",
+    "color": "#4f46e5",
+    "short": "TP",
+    "domain": "tomanpay.net"
+  },
+  "ترنج": {
+    "logo": "assets/logos/logo_182e8fee.png",
+    "color": "#ea580c",
+    "short": "TJ",
+    "domain": "toranjcapital.com"
+  },
+  "وال‌گلد": {
+    "logo": "assets/logos/logo_650cb6ec.png",
+    "color": "#ca8a04",
+    "short": "WG",
+    "domain": "wallgold.ir"
+  },
+  "گوشی‌شاپ": {
+    "logo": "assets/logos/logo_59361e2f.png",
+    "color": "#2563eb",
+    "short": "GS",
+    "domain": "gooshishop.com"
+  },
+  "طلاسی": {
+    "logo": "assets/logos/logo_cf8e3144.png",
+    "color": "#d97706",
+    "short": "TS",
+    "domain": "talasea.ir"
+  },
+  "تکنوگلد": {
+    "logo": "assets/logos/logo_06457e71.png",
+    "color": "#ca8a04",
+    "short": "TG",
+    "domain": "technogold.gold"
+  },
+  "تکنولایف": {
+    "logo": "assets/logos/logo_c1e6cf05.png",
+    "color": "#1e3a8a",
+    "short": "TL",
+    "domain": "technolife.ir"
+  },
+  "بلو پی": {
+    "logo": "assets/logos/logo_1cfae12a.png",
+    "color": "#0066ff",
+    "short": "BL",
+    "domain": "blubank.com"
+  },
+  "الانزا": {
+    "logo": "",
+    "color": "#db2777",
+    "short": "EL",
+    "domain": "elanza.com"
+  },
+  "جین‌وست": {
+    "logo": "assets/logos/logo_084d2b12.png",
+    "color": "#1d4ed8",
+    "short": "JW",
+    "domain": "jeanswest.ir"
+  },
+  "خانومی": {
+    "logo": "assets/logos/logo_afe4adf1.png",
+    "color": "#ec4899",
+    "short": "KH",
+    "domain": "khanoumi.com"
+  },
+  "مدیانا": {
+    "logo": "",
+    "color": "#4f46e5",
+    "short": "MD",
+    "domain": "medianamarketing.com"
+  },
+  "دیجی‌لند": {
+    "logo": "assets/logos/logo_f19d89fe.png",
+    "color": "#e11d48",
+    "short": "DL",
+    "domain": "digiland.com"
+  },
+  "درسا": {
+    "logo": "assets/logos/logo_d9d79a68.png",
+    "color": "#78350f",
+    "short": "DR",
+    "domain": "dorsa.net"
+  },
+  "شاتل": {
+    "logo": "",
+    "color": "#0284c7",
+    "short": "SH",
+    "domain": "shatel.ir"
+  },
+  "شاتل‌موبایل": {
+    "logo": "assets/logos/logo_0accf44d.png",
+    "color": "#0284c7",
+    "short": "SM",
+    "domain": "shatelmobile.ir"
+  },
+  "بانی‌مد": {
+    "logo": "assets/logos/logo_0d2619ef.png",
+    "color": "#16a34a",
+    "short": "BM",
+    "domain": "banimode.com"
+  },
+  "مایکت": {
+    "logo": "assets/logos/logo_9181022f.png",
+    "color": "#0284c7",
+    "short": "MK",
+    "domain": "myket.ir"
+  },
+  "کافه‌بازار": {
+    "logo": "assets/logos/logo_a843ca9d.png",
+    "color": "#4caf50",
+    "short": "CB",
+    "domain": "cafebazaar.ir"
+  },
+  "اسمارتک": {
+    "logo": "assets/logos/logo_aff12df7.png",
+    "color": "#2563eb",
+    "short": "ST",
+    "domain": "smartech.ir"
+  },
+  "پارس‌پک": {
+    "logo": "assets/logos/logo_a54a6fb7.png",
+    "color": "#2563eb",
+    "short": "PP",
+    "domain": "parspack.com"
+  },
+  "ایرانسل": {
+    "logo": "assets/logos/logo_96ee72ce.png",
+    "color": "#facc15",
+    "short": "IR",
+    "domain": "irancell.ir"
+  },
+  "صبا ایده": {
+    "logo": "assets/logos/logo_1359e3a8.png",
+    "color": "#0ea5e9",
+    "short": "SI",
+    "domain": "sabaidea.com"
+  },
+  "ماهان‌نت": {
+    "logo": "assets/logos/logo_9477aade.png",
+    "color": "#0284c7",
+    "short": "MN",
+    "domain": "mahannet.ir"
+  },
+  "آروان‌کلود": {
+    "logo": "assets/logos/logo_eb4192b4.png",
+    "color": "#00baba",
+    "short": "AC",
+    "domain": "arvancloud.ir"
+  },
+  "زیتل": {
+    "logo": "assets/logos/logo_076cdcd1.png",
+    "color": "#7c3aed",
+    "short": "ZT",
+    "domain": "zitel.ir"
+  },
+  "پیام‌رسان بله": {
+    "logo": "assets/logos/logo_95e38358.png",
+    "color": "#059669",
+    "short": "BL",
+    "domain": "bale.ai"
+  },
+  "باما": {
+    "logo": "assets/logos/logo_4357e7ca.png",
+    "color": "#0f766e",
+    "short": "BM",
+    "domain": "bama.ir"
+  },
+  "الوپیک": {
+    "logo": "assets/logos/logo_8ca6daf1.png",
+    "color": "#007aff",
+    "short": "AL",
+    "domain": "alopeyk.com"
+  },
+  "خودرو۴۵": {
+    "logo": "assets/logos/logo_2be53d8d.png",
+    "color": "#f97316",
+    "short": "K45",
+    "domain": "khodro45.com"
+  },
+  "کارنامه": {
+    "logo": "assets/logos/logo_592b4111.png",
+    "color": "#10b981",
+    "short": "KN",
+    "domain": "karnameh.com"
+  },
+  "تیپاکس": {
+    "logo": "",
+    "color": "#16a34a",
+    "short": "TX",
+    "domain": "tipaxco.com"
+  },
+  "گلدیران (جی‌پلاس)": {
+    "logo": "",
+    "color": "#dc2626",
+    "short": "G+",
+    "domain": "gplusiran.com"
+  },
+  "گروه انتخاب (دوو)": {
+    "logo": "assets/logos/logo_5d9f65cd.png",
+    "color": "#0284c7",
+    "short": "DW",
+    "domain": "daewoo.ir"
+  },
+  "مادیران": {
+    "logo": "assets/logos/logo_17a2e867.png",
+    "color": "#dc2626",
+    "short": "MD",
+    "domain": "maadiran.com"
+  },
+  "آسان‌بار": {
+    "logo": "assets/logos/logo_f79f8481.png",
+    "color": "#0ea5e9",
+    "short": "AB",
+    "domain": "asanbar.ir"
+  },
+  "گلدیران": {
+    "logo": "assets/logos/logo_2df24c88.png",
+    "color": "#b91c1c",
+    "short": "GD",
+    "domain": "goldiran.ir"
+  },
+  "گروه انتخاب": {
+    "logo": "assets/logos/logo_1dc15f81.png",
+    "color": "#1e3a8a",
+    "short": "EG",
+    "domain": "entekhabgroup.ir"
+  },
+  "سامسونگ الکترونیک": {
+    "logo": "assets/logos/logo_7a41a5e8.png",
+    "color": "#1428a0",
+    "short": "SS",
+    "domain": "samsung.com"
+  },
+  "JTI": {
+    "logo": "assets/logos/logo_a6dc8f22.png",
+    "color": "#1e293b",
+    "short": "JTI",
+    "domain": "jti.com"
+  },
+  "پاکشوما": {
+    "logo": "assets/logos/logo_66b18d0f.png",
+    "color": "#1e40af",
+    "short": "PK",
+    "domain": "pakshoma.com"
+  },
+  "هنکل": {
+    "logo": "assets/logos/logo_f00c79b2.png",
+    "color": "#e1000f",
+    "short": "HK",
+    "domain": "henkel.com"
+  },
+  "گروه سولیکو": {
+    "logo": "",
+    "color": "#e11d48",
+    "short": "SL",
+    "domain": "solico-group.com"
+  },
+  "یونیلیور": {
+    "logo": "assets/logos/logo_7f689d38.png",
+    "color": "#005eff",
+    "short": "UL",
+    "domain": "unilever.com"
+  },
+  "نستله": {
+    "logo": "assets/logos/logo_fbe206a1.png",
+    "color": "#64513a",
+    "short": "NS",
+    "domain": "nestle.com"
+  },
+  "BAT Pars": {
+    "logo": "assets/logos/logo_7b638689.png",
+    "color": "#002b5c",
+    "short": "BAT",
+    "domain": "bat.com"
+  },
+  "مزمز": {
+    "logo": "",
+    "color": "#ef4444",
+    "short": "MZ",
+    "domain": "mazmaz.ir"
+  },
+  "رکسان و دارا (سن‌ایچ)": {
+    "logo": "",
+    "color": "#f59e0b",
+    "short": "RD",
+    "domain": "sunich.com"
+  },
+  "عالیفرد (سن‌ایچ)": {
+    "logo": "",
+    "color": "#f59e0b",
+    "short": "SI",
+    "domain": "sunich.com"
+  },
+  "گروه گلرنگ": {
+    "logo": "assets/logos/logo_f3b26ec3.png",
+    "color": "#1e40af",
+    "short": "GL",
+    "domain": "golrang.com"
+  },
+  "پپسی ایران": {
+    "logo": "assets/logos/logo_0863c83d.png",
+    "color": "#004b93",
+    "short": "PP",
+    "domain": "pepsi.com"
+  },
+  "زرکام": {
+    "logo": "",
+    "color": "#b45309",
+    "short": "ZK",
+    "domain": "zarkam.ir"
+  },
+  "کالبر": {
+    "logo": "",
+    "color": "#0284c7",
+    "short": "KB",
+    "domain": "kalberdairy.com"
+  },
+  "کالین": {
+    "logo": "",
+    "color": "#dc2626",
+    "short": "KL",
+    "domain": "kalin.ir"
+  },
+  "چوپان": {
+    "logo": "",
+    "color": "#16a34a",
+    "short": "CP",
+    "domain": "choupandairy.com"
+  },
+  "گروه زر": {
+    "logo": "assets/logos/logo_b4fe4e04.png",
+    "color": "#ca8a04",
+    "short": "ZG",
+    "domain": "zargroup.ir"
+  },
+  "دلپذیر": {
+    "logo": "",
+    "color": "#dc2626",
+    "short": "DP",
+    "domain": "delpazir.com"
+  },
+  "تکدانه": {
+    "logo": "assets/logos/logo_b4d63a95.png",
+    "color": "#16a34a",
+    "short": "TD",
+    "domain": "takdaneh.com"
+  },
+  "بهنوش ایران": {
+    "logo": "",
+    "color": "#0284c7",
+    "short": "BN",
+    "domain": "behnooshiran.com"
+  },
+  "زر ماکارون": {
+    "logo": "assets/logos/logo_02817348.png",
+    "color": "#d97706",
+    "short": "ZM",
+    "domain": "zarmacaron.com"
+  },
+  "گلستان": {
+    "logo": "assets/logos/logo_f1519a10.png",
+    "color": "#15803d",
+    "short": "GS",
+    "domain": "golestan.com"
+  },
+  "آماده لذیذ": {
+    "logo": "assets/logos/logo_794a0ddf.png",
+    "color": "#f97316",
+    "short": "AL",
+    "domain": "amadehlaziz.com"
+  },
+  "کانون ایران نوین": {
+    "logo": "assets/logos/logo_4564ccba.png",
+    "color": "#dc2626",
+    "short": "IN",
+    "domain": "irannovin.net"
+  },
+  "آژانس ادوان": {
+    "logo": "",
+    "color": "#4f46e5",
+    "short": "A1",
+    "domain": "ad1agency.com"
+  },
+  "میهن": {
+    "logo": "assets/logos/logo_6db4b212.png",
+    "color": "#e11d48",
+    "short": "MH",
+    "domain": "mihanfood.com"
+  },
+  "لمیز کافی": {
+    "logo": "assets/logos/logo_46a06edf.png",
+    "color": "#166534",
+    "short": "LZ",
+    "domain": "lamizcoffee.com"
+  },
+  "ایران‌تلنت": {
+    "logo": "",
+    "color": "#0284c7",
+    "short": "IT",
+    "domain": "irantalent.com"
+  },
+  "بادکوبه": {
+    "logo": "assets/logos/logo_d84b5be1.png",
+    "color": "#1e293b",
+    "short": "BK",
+    "domain": "badkoobeh.com"
+  },
+  "آژانس مدیا": {
+    "logo": "assets/logos/logo_4cf9a75b.png",
+    "color": "#0284c7",
+    "short": "MY",
+    "domain": "medyaads.com"
+  },
+  "آژانس گراف": {
+    "logo": "assets/logos/logo_345665e3.png",
+    "color": "#7c3aed",
+    "short": "GR",
+    "domain": "graphmedia.ir"
+  },
+  "سپیدار سیستم": {
+    "logo": "assets/logos/logo_11378375.png",
+    "color": "#2563eb",
+    "short": "SP",
+    "domain": "sepidarsystem.com"
+  },
+  "چارگون": {
+    "logo": "assets/logos/logo_caf906c3.png",
+    "color": "#0f766e",
+    "short": "CH",
+    "domain": "chargoon.com"
+  },
+  "CRM دیدار": {
+    "logo": "assets/logos/logo_0001c9ac.png",
+    "color": "#2563eb",
+    "short": "DD",
+    "domain": "didar.me"
+  },
+  "دکتر عبیدی": {
+    "logo": "assets/logos/logo_0676872c.png",
+    "color": "#0f766e",
+    "short": "AB",
+    "domain": "abidipharma.com"
+  },
+  "ارکید فارمد": {
+    "logo": "assets/logos/logo_4808d917.png",
+    "color": "#7c3aed",
+    "short": "OP",
+    "domain": "orchidpharmed.com"
+  },
+  "دکتر نکست": {
+    "logo": "assets/logos/logo_b220e5eb.png",
+    "color": "#0284c7",
+    "short": "DN",
+    "domain": "drnext.ir"
+  },
+  "طاقچه": {
+    "logo": "assets/logos/logo_0ac42d35.png",
+    "color": "#00a693",
+    "short": "TQ",
+    "domain": "taaghche.com"
+  },
+  "ورزش سه": {
+    "logo": "",
+    "color": "#0284c7",
+    "short": "V3",
+    "domain": "varzesh3.com"
+  },
+  "هایپراستار": {
+    "logo": "assets/logos/logo_3c3d7da9.png",
+    "color": "#e11d48",
+    "short": "HS",
+    "domain": "hyperstariran.com"
+  },
+  "کجارو": {
+    "logo": "",
+    "color": "#0ea5e9",
+    "short": "KJ",
+    "domain": "kojaro.com"
+  },
+  "بارجیل": {
+    "logo": "assets/logos/logo_cfab45d3.png",
+    "color": "#16a34a",
+    "short": "BJ",
+    "domain": "barjil.com"
+  },
+  "دلینو": {
+    "logo": "assets/logos/logo_b3f478ec.png",
+    "color": "#ea580c",
+    "short": "DL",
+    "domain": "delino.com"
+  },
+  "کارناوال": {
+    "logo": "assets/logos/logo_1fbcddc6.png",
+    "color": "#f97316",
+    "short": "KV",
+    "domain": "karnaval.ir"
+  },
+  "مالتینا": {
+    "logo": "assets/logos/logo_4cd8fa45.png",
+    "color": "#ef4444",
+    "short": "MT",
+    "domain": "malltina.com"
+  },
+  "سازیتو": {
+    "logo": "assets/logos/logo_2d2db2ee.png",
+    "color": "#4f46e5",
+    "short": "SZ",
+    "domain": "sazito.com"
+  },
+  "سیب ۳۶۰ (SYBT)": {
+    "logo": "assets/logos/logo_fefda4c0.png",
+    "color": "#dc2626",
+    "short": "360",
+    "domain": "sib360.com"
+  },
+  "داتا": {
+    "logo": "",
+    "color": "#0f766e",
+    "short": "DT",
+    "domain": "data-co.ir"
+  },
+  "سیب‌اپ": {
+    "logo": "assets/logos/logo_d4a1eafc.png",
+    "color": "#0284c7",
+    "short": "SA",
+    "domain": "sibapp.com"
+  },
+  "توسن": {
+    "logo": "",
+    "color": "#1e3a8a",
+    "short": "TS",
+    "domain": "tosan.com"
+  },
+  "فدکس": {
+    "logo": "assets/logos/logo_6c8fef4d.png",
+    "color": "#4d148c",
+    "short": "FX",
+    "domain": "fedex.com"
+  },
+  "گروه صنعتی بارز": {
+    "logo": "assets/logos/logo_552182fe.png",
+    "color": "#1d4ed8",
+    "short": "BR",
+    "domain": "barez.ir"
+  },
+  "داریا": {
+    "logo": "assets/logos/logo_56e022b2.png",
+    "color": "#1e293b",
+    "short": "DR",
+    "domain": "dariahamrah.com"
+  },
+  "هواپیمایی سپهران": {
+    "logo": "assets/logos/logo_82799f0c.png",
+    "color": "#dc2626",
+    "short": "SP",
+    "domain": "flysepehran.com"
+  },
+  "خیریه محک": {
+    "logo": "assets/logos/logo_1d3cc220.png",
+    "color": "#16a34a",
+    "short": "MK",
+    "domain": "mahak-charity.org"
+  },
+  "پارس حیان": {
+    "logo": "assets/logos/logo_2d7786c8.png",
+    "color": "#0284c7",
+    "short": "PH",
+    "domain": "parshayan.com"
+  },
+  "دفتر شما": {
+    "logo": "assets/logos/logo_e20f0431.png",
+    "color": "#2563eb",
+    "short": "DS",
+    "domain": "daftarshoma.com"
+  }
+}
