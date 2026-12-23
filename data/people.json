@@ -3218,7 +3218,7 @@
   {
     "id": 278,
     "name": "علیرضا هوشمند",
-    "summary": "علیرضا هوشمند معاون ارشد بازرگانی (CCO) ازکی‌وام شد.",
+    "summary": "علیرضا هوشمند که از فوریه ۲۰۲۱ به‌عنوان Senior Business Development Consultant در ازکی‌وام فعال بود، به سمت Chief Commercial Officer (CCO) این مجموعه ارتقا یافت. (سابقه مشاوره در آسان‌پرداخت، ریاست هیئت‌مدیره قسطا و ریاست کمیسیون لندتک انجمن فین‌تک)",
     "period": "شهریور ۱۴۰۳",
     "date_jalali": "۲ مهر ۱۴۰۳",
     "date_gregorian": "2024-09-23",
@@ -3226,11 +3226,12 @@
     "source_url": "https://dmboard.media/news/shahrivar-community-movement/",
     "source_title": "مدیران جدید برندهای کالبر، مکس، سافتلن و دوو معرفی شدند؛ جابه‌جایی‌های کامیونیتی مارکتینگ ایران در شهریور ۱۴۰۳",
     "source_slug": "shahrivar-community-movement",
-    "from_company": "",
-    "from_role": "",
+    "from_company": "ازکی‌وام",
+    "from_role": "Senior Business Development Consultant",
     "to_company": "ازکی‌وام",
-    "to_role": "معاون ارشد بازرگانی (CCO)",
-    "move_type": "new"
+    "to_role": "Chief Commercial Officer (CCO)",
+    "move_type": "promotion",
+    "linkedin": "https://www.linkedin.com/in/alireza-hooshmand-55323b57/"
   },
   {
     "id": 279,
